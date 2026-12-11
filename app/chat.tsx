@@ -18,6 +18,7 @@ import {
 import {SafeAreaView} from 'react-native-safe-area-context';
 
 import {formatPrice} from '@/common';
+import {ChatMessageText} from '@/components/chat/ChatMessageText';
 import {warmColors, warmRadius} from '@/constants/warmTheme';
 import {useAppDispatch, useAppSelector, useAppStore} from '@/hooks';
 import {selectToken} from '@/redux/auth/authSlice';
@@ -259,16 +260,7 @@ function ChatConversation({
           message.role === 'user' ? styles.userBubble : styles.assistantBubble,
         ]}
       >
-        <Text
-          selectable
-          style={
-            message.role === 'user'
-              ? styles.userMessage
-              : styles.assistantMessage
-          }
-        >
-          {message.text}
-        </Text>
+        <ChatMessageText role={message.role} text={message.text} />
         {message.action && renderAction(message.action)}
       </View>
     </View>
@@ -504,11 +496,6 @@ const styles = StyleSheet.create({
   spendValue: {color: warmColors.foreground, fontSize: 22, fontWeight: '700'},
   assistantMessage: {
     color: warmColors.foreground,
-    fontSize: 14,
-    lineHeight: 20,
-  },
-  userMessage: {
-    color: warmColors.primaryForeground,
     fontSize: 14,
     lineHeight: 20,
   },
