@@ -18,6 +18,7 @@ import {
 import {SafeAreaView} from 'react-native-safe-area-context';
 
 import {formatPrice} from '@/common';
+import {ChatMessageText} from '@/components/chat/ChatMessageText';
 import {warmColors, warmRadius} from '@/constants/warmTheme';
 import {useAppDispatch, useAppSelector, useAppStore} from '@/hooks';
 import {selectToken} from '@/redux/auth/authSlice';
@@ -259,16 +260,7 @@ function ChatConversation({
           message.role === 'user' ? styles.userBubble : styles.assistantBubble,
         ]}
       >
-        <Text
-          selectable
-          style={
-            message.role === 'user'
-              ? styles.userMessage
-              : styles.assistantMessage
-          }
-        >
-          {message.text}
-        </Text>
+        <ChatMessageText role={message.role} text={message.text} />
         {message.action && renderAction(message.action)}
       </View>
     </View>
@@ -328,11 +320,9 @@ function ChatConversation({
             />
             <View style={[styles.bubble, styles.assistantBubble]}>
               <Text selectable style={styles.assistantMessage}>
-                Cześć! Mogę zapisywać wydatki i przychody oraz pomagać z
-                zapasami i listą zakupów. Wiadomości do asystenta i wyniki jego
-                operacji są wysyłane do Anthropic. Skróty do wykresu, budżetu i
-                formularza działają lokalnie. Historia jest zapisana na tym
-                urządzeniu. Asystent nie pamięta jej po ponownym połączeniu.
+                Cześć! Mogę:{'\n'}• zapisywać wydatki i przychody,{`\n`}•
+                sprawdzać zapasy,{`\n`}• zarządzać listą zakupów,{`\n`}•
+                otwierać wykresy i budżety.
               </Text>
             </View>
           </View>
@@ -386,12 +376,12 @@ function ChatConversation({
               accessibilityLabel="Wiadomość do Wiewiórki"
               value={input}
               onChangeText={setInput}
-              onSubmitEditing={() => send()}
               onFocus={scrollToLatest}
               maxLength={MAX_MESSAGE_LENGTH}
+              multiline
               placeholder="Napisz do Wiewiórki..."
               placeholderTextColor={warmColors.mutedForeground}
-              returnKeyType="send"
+              submitBehavior="newline"
               style={styles.input}
             />
             <Pressable
@@ -506,11 +496,6 @@ const styles = StyleSheet.create({
   spendValue: {color: warmColors.foreground, fontSize: 22, fontWeight: '700'},
   assistantMessage: {
     color: warmColors.foreground,
-    fontSize: 14,
-    lineHeight: 20,
-  },
-  userMessage: {
-    color: warmColors.primaryForeground,
     fontSize: 14,
     lineHeight: 20,
   },
