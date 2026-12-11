@@ -23,7 +23,11 @@
     "version:patch": "npm version patch -m 'Bump version to %s'"
   },
   "jest": {
-    "preset": "jest-expo"
+    "preset": "jest-expo",
+    "transformIgnorePatterns": [
+      "/node_modules/(?!((jest-)?react-native|@react-native(-community)?)|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|@sentry/react-native|native-base|react-native-svg|marked|github-slugger)",
+      "/node_modules/react-native-reanimated/plugin/"
+    ]
   },
   "dependencies": {
     "@date-fns/tz": "^1.4.1",
@@ -59,6 +63,7 @@
     "react-native-gesture-handler": "~2.24.0",
     "react-native-gifted-charts": "^1.4.70",
     "react-native-keyboard-controller": "^1.20.2",
+    "react-native-marked": "8.3.4",
     "react-native-paper": "^5.14.5",
     "react-native-paper-dates": "^0.22.51",
     "react-native-reanimated": "~3.17.5",
