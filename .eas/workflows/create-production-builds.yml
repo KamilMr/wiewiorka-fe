@@ -2,11 +2,29 @@ name: Create production builds
 
 on:
   push:
-    branches: ["main"]
+    tags: ['v*']
 
 jobs:
+  validate_release:
+    name: Validate release version and business changelog
+    env:
+      RELEASE_TAG: ${{ github.ref_name }}
+    steps:
+      - uses: eas/checkout
+      - name: Validate tagged release
+        run: node scripts/release.mjs check "$RELEASE_TAG"
+      - name: Verify release commit belongs to main
+        run: |
+          if [ "$(git rev-parse --is-shallow-repository)" = "true" ]; then
+            git fetch --unshallow --no-tags origin +refs/heads/main:refs/remotes/origin/main
+          else
+            git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
+          fi
+          git merge-base --is-ancestor HEAD origin/main
+
   android_production_build:
     name: Build Android
+    needs: [validate_release]
     type: build
     params:
       platform: android
