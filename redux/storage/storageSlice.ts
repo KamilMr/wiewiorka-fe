@@ -3,11 +3,13 @@ import {StorageItem, ShopListItem} from '@/types';
 import {RootState} from '../store';
 
 interface StorageState {
+  syncStatus: 'offline' | 'loading' | 'ready' | 'error';
   items: StorageItem[];
   shopList: ShopListItem[];
 }
 
 const emptyState = (): StorageState => ({
+  syncStatus: 'offline',
   items: [],
   shopList: [],
 });
@@ -16,6 +18,12 @@ export const storageSlice = createSlice({
   name: 'storage',
   initialState: emptyState(),
   reducers: {
+    setPantryStatus: (
+      state,
+      action: PayloadAction<StorageState['syncStatus']>,
+    ) => {
+      state.syncStatus = action.payload;
+    },
     setStorageItems: (state, action: PayloadAction<StorageItem[]>) => {
       state.items = action.payload;
     },
@@ -63,6 +71,7 @@ export const selectStorageItems = createSelector(
 export const selectShopList = (state: RootState) => state.storage.shopList;
 
 export const {
+  setPantryStatus,
   setStorageItems,
   addStorageItem,
   updateStorageItem,

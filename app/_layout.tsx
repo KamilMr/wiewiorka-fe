@@ -21,8 +21,13 @@ import {appHeaderOptions} from '@/components/navigation/AppHeaderTitle';
 import {useSync, useAppSelector, useAppDispatch} from '@/hooks';
 import {logError, log, setAttribute} from '@/utils/crashlytics';
 import {selectToken} from '@/redux/auth/authSlice';
-import {connectSocket, disconnectSocket, broadcastEvents} from '@/utils/socket';
-import {setStorageItems, setShopList} from '@/redux/storage/storageSlice';
+import {
+  connectSocket,
+  disconnectSocket,
+  broadcastEvents,
+  refreshPantry,
+} from '@/utils/socket';
+import {setPantryStatus} from '@/redux/storage/storageSlice';
 
 // Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync();
@@ -62,14 +67,9 @@ const SocketConnector = () => {
 
     const socket = connectSocket(token);
 
-    socket.on('connect', () => {
-      socket.emit('storage:getAll', (res: any) => {
-        if (!res.err) dispatch(setStorageItems(res.d));
-      });
-      socket.emit('shopList:getAll', (res: any) => {
-        if (!res.err) dispatch(setShopList(res.d));
-      });
-    });
+    socket.on('connect', () => refreshPantry(dispatch));
+    socket.on('disconnect', () => dispatch(setPantryStatus('offline')));
+    socket.on('connect_error', () => dispatch(setPantryStatus('offline')));
 
     Object.entries(broadcastEvents).forEach(([event, toAction]) => {
       socket.on(event, data => dispatch(toAction(data)));
