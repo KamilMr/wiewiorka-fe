@@ -171,7 +171,13 @@ export function runRelease(args, root = projectRoot) {
       'Commit or stash working tree changes before creating a release tag.',
     );
   }
-  git(root, 'fetch', '--tags', 'origin');
+  git(
+    root,
+    'fetch',
+    '--tags',
+    'origin',
+    '+refs/heads/main:refs/remotes/origin/main',
+  );
   if (
     git(root, 'rev-parse', 'HEAD') !== git(root, 'rev-parse', 'origin/main')
   ) {

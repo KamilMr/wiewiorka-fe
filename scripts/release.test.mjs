@@ -248,6 +248,28 @@ test('tag refuses a dirty tree, another branch, or unpushed main', t => {
   assert.equal(git(dir, 'tag', '--list'), '');
 });
 
+test('tag refreshes stale origin/main even when fetch tracks only feature', t => {
+  const dir = repository(t);
+  const remote = join(dir, 'remote.git');
+  git(remote, 'branch', 'feature', 'main');
+  git(dir, 'remote', 'set-branches', 'origin', 'feature');
+  git(dir, 'switch', '-c', 'advance-main');
+  git(dir, 'commit', '--allow-empty', '-m', 'Advance remote main');
+  git(remote, 'fetch', dir, 'advance-main:refs/heads/main');
+  git(dir, 'switch', 'main');
+  assert.equal(
+    git(dir, 'rev-parse', 'origin/main'),
+    git(dir, 'rev-parse', 'HEAD'),
+  );
+
+  assert.throws(() => runRelease(['tag'], dir), /must match origin\/main/);
+  assert.equal(
+    git(dir, 'rev-parse', 'origin/main'),
+    git(remote, 'rev-parse', 'main'),
+  );
+  assert.equal(git(dir, 'tag', '--list'), '');
+});
+
 test('tag fetches remote tags and rejects an already published or newer version', t => {
   const dir = repository(t);
   git(dir, 'tag', 'v1.0.20');
