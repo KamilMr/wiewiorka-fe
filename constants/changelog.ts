@@ -1,5 +1,30 @@
 export const CHANGELOG = `# Historia zmian
 
+## [1.0.18] - 2026-12-11
+### Dodano
+- Czat z Wiewiórką, w którym można zapisywać wydatki i przychody, sprawdzać zapasy i zarządzać listą zakupów
+- Historię rozmowy z Wiewiórką zapisywaną na urządzeniu
+- Przycisk powrotu z widoku wykresów do podsumowania
+
+### Zmieniono
+- Przeprojektowano pulpit, aby ułatwić dostęp do salda, budżetów i czatu
+- Ułatwiono pisanie wiadomości i poprawiono czytelność odpowiedzi Wiewiórki
+
+### Naprawiono
+- Wyświetlanie i edycję wydatków bez przypisanej kategorii
+- Przesuwanie się dat przy przechodzeniu z pulpitu do listy transakcji i wykresów
+
+## [1.0.17] - 2026-09-07
+### Dodano
+- Zdjęcia profilowe lub inicjały przy transakcjach, dzięki którym łatwiej rozpoznać, kto dodał wpis
+
+### Zmieniono
+- Umieszczono przycisk filtrów obok wyszukiwarki transakcji, a same filtry w panelu wysuwanym od dołu ekranu
+- Ujednolicono nagłówki ekranów i odświeżono ekran powitalny
+
+### Naprawiono
+- Przewijanie listy kategorii w filtrach transakcji
+
 ## [1.0.16] - 2026-08-29
 ### Dodano
 - Odświeżanie danych przez przeciągnięcie w dół na ekranach finansowych
