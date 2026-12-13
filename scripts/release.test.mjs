@@ -131,6 +131,22 @@ test('rejects missing, duplicate, malformed and empty business release notes', (
   }
 });
 
+test('rejects an escaped newline that leaves an empty changelog bullet', () => {
+  const source = notes('### Naprawiono\n- \\nPoprawiono wydatki');
+  assert.throws(() => validateChangelog(source, '1.0.19'), /escape/i);
+});
+
+test('accepts literal escapes but rejects interpolation after a backslash pair', () => {
+  validateChangelog(
+    notes('### Dodano\n- Opis \\`\\\\n\\` i \\${kwota}'),
+    '1.0.19',
+  );
+  assert.throws(
+    () => validateChangelog(notes('### Dodano\n- \\\\${kwota}'), '1.0.19'),
+    /static CHANGELOG/,
+  );
+});
+
 test('rejects prereleases, leading zeros and malformed version names', () => {
   for (const version of [
     'v1.0.19',

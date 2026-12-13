@@ -28,14 +28,20 @@ export function validateChangelog(source, version) {
   // Read the same static Markdown string used by app/changelog.tsx, without
   // executing TypeScript or requiring dependencies in the pre-build job.
   const match = source.match(/^export const CHANGELOG = `([\s\S]*)`;\s*$/);
-  if (!match || /(?<!\\)(?:`|\$\{)/.test(match[1])) {
+  if (!match) {
     throw new Error(
       'Keep constants/changelog.ts as one static CHANGELOG template literal.',
     );
   }
+  // Decode only literal punctuation, without evaluating the template.
+  const markdown = match[1].replace(/\\[\\`$]|\\|`|\$\{/g, token => {
+    if (token === '\\') throw new Error('Unsupported changelog escape.');
+    if (token.startsWith('\\')) return token.slice(1);
+    throw new Error('Use a static CHANGELOG template literal.');
+  });
 
   const entries = [];
-  for (const line of match[1].split(/\r?\n/)) {
+  for (const line of markdown.split(/\r?\n/)) {
     if (!line.startsWith('## ')) {
       if (entries.length) entries.at(-1).lines.push(line);
       continue;
