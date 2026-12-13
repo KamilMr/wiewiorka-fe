@@ -6,11 +6,11 @@ import BottomSheet, {BottomSheetView} from '@gorhom/bottom-sheet';
 import {useAppTheme, sizes} from '@/constants/theme';
 import {useFocusEffect, router} from 'expo-router';
 import {useAppSelector, useAppDispatch} from '@/hooks';
-import {selectStorageItems, selectShopList, addStorageItem, updateStorageItem, addShopListItem, removeStorageItem, setStorageItems, setShopList} from '@/redux/storage/storageSlice';
+import {selectStorageItems, selectShopList, addStorageItem, updateStorageItem, addShopListItem, removeStorageItem} from '@/redux/storage/storageSlice';
 import SwipeableRow from '@/components/storage/SwipeToAdd';
 import CustomModal from '@/components/CustomModal';
 import StorageForm, {type StorageFormData} from '@/components/storage/StorageForm';
-import {getSocket} from '@/utils/socket';
+import {getSocket, refreshPantry} from '@/utils/socket';
 import {setSnackbar} from '@/redux/main/mainSlice';
 import {StorageItem} from '@/types';
 
@@ -43,14 +43,7 @@ export default function StorageScreen() {
 
   useFocusEffect(
     useCallback(() => {
-      const socket = getSocket();
-      if (!socket) return;
-      socket.emit('storage:getAll', (res: any) => {
-        if (!res.err) dispatch(setStorageItems(res.d));
-      });
-      socket.emit('shopList:getAll', (res: any) => {
-        if (!res.err) dispatch(setShopList(res.d));
-      });
+      refreshPantry(dispatch);
     }, [dispatch]),
   );
 
@@ -169,7 +162,7 @@ const handleAddToShopList = (item: StorageItem) => {
         <View>
           <FAB
             icon="cart"
-            onPress={() => router.push('/storage/shop-list')}
+            onPress={() => router.navigate('/storage/shop-list')}
             style={[styles.fab, {backgroundColor: t.colors.primary}]}
             color={t.colors.onPrimary}
             size="medium"

@@ -1,7 +1,15 @@
 import {useRef, useState, useMemo, useCallback, useEffect} from 'react';
 import _ from 'lodash';
-import {View, StyleSheet, SectionList, TouchableOpacity, Pressable} from 'react-native';
-import {Searchbar, Divider, Text, FAB, Checkbox} from 'react-native-paper';
+import {View, StyleSheet, SectionList, AppState, Pressable} from 'react-native';
+import {
+  Searchbar,
+  Divider,
+  Text,
+  Button,
+  Icon,
+  ActivityIndicator,
+  ProgressBar,
+} from 'react-native-paper';
 import BottomSheet, {
   BottomSheetView,
   BottomSheetTextInput,
@@ -13,28 +21,22 @@ import {useAppSelector, useAppDispatch} from '@/hooks';
 import {
   selectStorageItems,
   selectShopList,
-  setStorageItems,
-  setShopList,
   updateShopListItem,
   addShopListItem,
   removeShopListItem,
   updateStorageItem,
 } from '@/redux/storage/storageSlice';
 import SwipeableRow from '@/components/storage/SwipeToAdd';
-import CustomModal from '@/components/CustomModal';
+import ConfirmationModal from '@/components/CustomModal';
 import Stepper from '@/components/storage/Stepper';
-import {getSocket} from '@/utils/socket';
+import {getSocket, pantryRequest, refreshPantry} from '@/utils/socket';
 import {setSnackbar} from '@/redux/main/mainSlice';
-import {ShopListItem} from '@/types';
-import {Button} from 'react-native-paper';
-
-const normalize = (s: string) => s.toLowerCase().trim();
-
-interface EnrichedShopItem extends ShopListItem {
-  name: string;
-  unit: string;
-  step: number;
-}
+import {
+  shoppingGroups,
+  purchaseAge,
+  RECENT_PURCHASES,
+  type EnrichedShopItem,
+} from '@/utils/shopList';
 
 export default function ShopListScreen() {
   const t = useAppTheme();
@@ -50,126 +52,161 @@ export default function ShopListScreen() {
   const [boughtOpen, setBoughtOpen] = useState(false);
   const [deleteItem, setDeleteItem] = useState<EnrichedShopItem | null>(null);
   const [deleting, setDeleting] = useState(false);
-  const [renameChoice, setRenameChoice] = useState<{item: EnrichedShopItem; name: string; quantity: number} | null>(null);
-  const [fabBottom, setFabBottom] = useState<number | null>(null);
+  const [renameChoice, setRenameChoice] = useState<{
+    item: EnrichedShopItem;
+    name: string;
+    quantity: number;
+  } | null>(null);
+  const syncStatus = useAppSelector(state => state.storage.syncStatus);
+  const [now, setNow] = useState(Date.now);
+  const [pending, setPending] = useState<number[]>([]);
+  const [adding, setAdding] = useState(false);
+  const [saving, setSaving] = useState(false);
   const bottomSheetRef = useRef<BottomSheet>(null);
-
-  useEffect(() => {
-    if (fabBottom !== null) return;
-    if (insets.bottom > 0) {
-      setFabBottom(16 + insets.bottom);
-      return;
-    }
-    const timeout = setTimeout(() => setFabBottom(16 + insets.bottom), 250);
-    return () => clearTimeout(timeout);
-  }, [fabBottom, insets.bottom]);
 
   useFocusEffect(
     useCallback(() => {
-      const socket = getSocket();
-      if (!socket) return;
-      socket.emit('storage:getAll', (res: any) => {
-        if (!res.err) dispatch(setStorageItems(res.d));
+      refreshPantry(dispatch);
+      setNow(Date.now());
+      const timer = setInterval(() => setNow(Date.now()), 15000);
+      const subscription = AppState.addEventListener('change', state => {
+        if (state === 'active') {
+          setNow(Date.now());
+          refreshPantry(dispatch);
+        }
       });
-      socket.emit('shopList:getAll', (res: any) => {
-        if (!res.err) dispatch(setShopList(res.d));
-      });
+      return () => {
+        clearInterval(timer);
+        subscription.remove();
+      };
     }, [dispatch]),
   );
 
-  const enriched = useMemo(() => {
-    const storageMap = new Map(storageItems.map(s => [s.id, s]));
-    return shopList.map(item => {
-      const storage = item.storageId ? storageMap.get(item.storageId) : undefined;
-      return {
-        ...item,
-        name: storage?.name ?? item.name ?? '—',
-        unit: storage?.unit ?? '',
-        step: storage?.step ?? 1,
+  const {active, bought} = useMemo(
+    () => shoppingGroups(shopList, storageItems, search),
+    [shopList, storageItems, search],
+  );
+  const searching = Boolean(search.trim());
+  const canExpand = !searching && bought.length > RECENT_PURCHASES;
+  const sections = useMemo(() => {
+    const result = [];
+    if (active.length) result.push({key: 'active', data: active});
+    if (bought.length)
+      result.push({
+        key: 'bought',
+        data:
+          canExpand && !boughtOpen ? bought.slice(0, RECENT_PURCHASES) : bought,
+      });
+    return result;
+  }, [active, bought, boughtOpen, canExpand]);
+
+  const reportFailure = useCallback(
+    (err: string, fallback: string) => {
+      const messages: Record<string, string> = {
+        offline: 'Brak połączenia z listą. Spróbuj ponownie.',
+        timeout: 'Brak potwierdzenia. Odświeżam listę.',
+        E_400_cooldown: 'Zakup można cofnąć po 30 sekundach.',
+        E_400_duplicate: 'Ten produkt jest już na liście.',
       };
-    }).sort((a, b) => a.name.localeCompare(b.name));
-  }, [shopList, storageItems]);
-
-  const activeItems = useMemo(() => {
-    const notBought = enriched.filter(i => !i.boughtAt);
-    if (!search) return notBought;
-    const q = normalize(search);
-    return notBought.filter(i => normalize(i.name).includes(q));
-  }, [enriched, search]);
-
-  const boughtList = useMemo(
-    () => enriched.filter(i =>i.boughtAt && i.boughtAt !== null),
-    [enriched],
+      dispatch(
+        setSnackbar({
+          msg: messages[err] ?? fallback,
+          type: 'error',
+          setTime: 3500,
+        }),
+      );
+      if (err === 'timeout') refreshPantry(dispatch);
+    },
+    [dispatch],
   );
 
-  const debouncedQuantityEmit = useRef(
-    _.debounce((id: number, value: number) => {
-      const socket = getSocket();
-      if (!socket) return;
-      socket.emit('shopList:update', {id, itemNumber: value}, (res: any) => {
-        if (res.err) dispatch(setSnackbar({msg: 'Nie udało się zmienić ilości', type: 'error'}));
-      });
-    }, 500),
+  // A change on a second row must not cancel the first row's quantity.
+  const quantityWrites = useRef(
+    new Map<number, _.DebouncedFunc<(value: number) => Promise<boolean>>>(),
   ).current;
-
-  useEffect(() => () => debouncedQuantityEmit.cancel(), [debouncedQuantityEmit]);
+  useEffect(
+    () => () => {
+      quantityWrites.forEach(write => write.flush());
+    },
+    [quantityWrites],
+  );
 
   const handleQuantityChange = (item: EnrichedShopItem, value: number) => {
+    if (!getSocket()?.connected) return reportFailure('offline', '');
     dispatch(updateShopListItem({id: item.id, itemNumber: value}));
-    debouncedQuantityEmit(item.id, value);
+    let write = quantityWrites.get(item.id);
+    if (!write) {
+      write = _.debounce(async (itemNumber: number) => {
+        const {err} = await pantryRequest('shopList:update', {
+          id: item.id,
+          itemNumber,
+        });
+        if (err) {
+          reportFailure(err, 'Nie udało się zmienić ilości');
+          if (err !== 'timeout') refreshPantry(dispatch);
+        }
+        return !err;
+      }, 500);
+      quantityWrites.set(item.id, write);
+    }
+    write(value);
   };
 
-  const handleCheckItem = (item: EnrichedShopItem) => {
-    const socket = getSocket();
-    if (!socket) return;
-    const boughtAt = new Date().toISOString();
-    dispatch(updateShopListItem({id: item.id, boughtAt}));
-    socket.emit('shopList:update', {id: item.id, boughtAt}, (res: any) => {
-      if (!res.err) dispatch(updateShopListItem(res.d));
-      else dispatch(setSnackbar({msg: 'Nie udało się oznaczyć jako kupione', type: 'error'}));
-    });
+  const toggleBought = async (item: EnrichedShopItem) => {
+    const {id} = item;
+    if (pending.includes(id)) return;
+    setPending(ids => [...ids, id]);
+    try {
+      const write = quantityWrites.get(id);
+      quantityWrites.delete(id);
+      if (write && !(await write.flush())) return;
+      const boughtAt = item.boughtAt ? null : new Date().toISOString();
+      const {d, err} = await pantryRequest('shopList:update', {id, boughtAt});
+      if (d) dispatch(updateShopListItem(d));
+      else reportFailure(err, 'Nie udało się zmienić statusu zakupu');
+    } finally {
+      setPending(ids => ids.filter(value => value !== id));
+    }
   };
 
-  const handleUncheckBought = (item: EnrichedShopItem) => {
-    const socket = getSocket();
-    if (!socket) return;
-    dispatch(updateShopListItem({id: item.id, boughtAt: null}));
-    socket.emit('shopList:update', {id: item.id, boughtAt: null}, (res: any) => {
-      if (!res.err) dispatch(updateShopListItem(res.d));
-      else dispatch(setSnackbar({msg: 'Nie udało się cofnąć zakupu', type: 'error'}));
-    });
-  };
-
-  const handleDeleteConfirm = () => {
+  const handleDeleteConfirm = async () => {
     if (!deleteItem) return;
-    const socket = getSocket();
-    if (!socket) return;
     setDeleting(true);
-    socket.emit('shopList:delete', {id: deleteItem.id}, (res: any) => {
-      setDeleting(false);
-      if (!res.err) {
-        dispatch(removeShopListItem(deleteItem.id));
-        setDeleteItem(null);
-      } else dispatch(setSnackbar({msg: 'Nie udało się usunąć', type: 'error'}));
+    const {d, err} = await pantryRequest('shopList:delete', {
+      id: deleteItem.id,
     });
+    setDeleting(false);
+    setDeleteItem(null);
+    if (d) dispatch(removeShopListItem(deleteItem.id));
+    else reportFailure(err, 'Nie udało się usunąć');
   };
 
-  const handleDrawerSubmit = () => {
+  const handleDrawerSubmit = async () => {
     const items = drawerText
       .split(/[,\n]/)
       .map(i => i.trim())
       .filter(Boolean);
-    if (items.length === 0) return;
-    const socket = getSocket();
-    if (!socket) return;
-    items.forEach(name => {
-      socket.emit('shopList:create', {name, itemNumber: 1}, (res: any) => {
-        if (!res.err) dispatch(addShopListItem(res.d));
-        else dispatch(setSnackbar({msg: `Nie udało się dodać "${name}"`, type: 'error'}));
-      });
+    if (!items.length || adding) return;
+    setAdding(true);
+    const replies = await Promise.all(
+      items.map(name =>
+        pantryRequest('shopList:create', {name, itemNumber: 1}),
+      ),
+    );
+    setAdding(false);
+    const failed = items.filter((_, i) => {
+      const {d} = replies[i];
+      if (d) dispatch(addShopListItem(d));
+      return !d;
     });
-    setDrawerText('');
-    bottomSheetRef.current?.close();
+    setDrawerText(failed.join(', '));
+    if (failed.length) {
+      const failure = replies.find(reply => reply.err);
+      reportFailure(
+        failure?.err ?? '',
+        'Nie udało się dodać wszystkich produktów',
+      );
+    } else bottomSheetRef.current?.close();
   };
 
   const openEdit = (item: EnrichedShopItem) => {
@@ -185,168 +222,262 @@ export default function ShopListScreen() {
   };
 
   const handleEditSubmit = () => {
-    if (!editingItem) return;
+    if (!editingItem || saving) return;
     const trimmed = editName.trim();
     if (!trimmed) return;
     const nameChanged = trimmed !== editingItem.name;
     if (nameChanged && editingItem.storageId) {
-      setRenameChoice({item: editingItem, name: trimmed, quantity: editQuantity});
+      setRenameChoice({
+        item: editingItem,
+        name: trimmed,
+        quantity: editQuantity,
+      });
       bottomSheetRef.current?.close();
       return;
     }
     submitShopListEdit(editingItem, trimmed, editQuantity);
   };
 
-  const submitShopListEdit = (item: EnrichedShopItem, name: string, quantity: number) => {
-    dispatch(updateShopListItem({id: item.id, itemNumber: quantity, name}));
-    const socket = getSocket();
-    if (!socket) return;
-    socket.emit('shopList:update', {id: item.id, itemNumber: quantity, name}, (res: any) => {
-      if (res.err) dispatch(setSnackbar({msg: 'Nie udało się zaktualizować', type: 'error'}));
+  const submitShopListEdit = async (
+    item: EnrichedShopItem,
+    name: string,
+    quantity: number,
+  ) => {
+    setSaving(true);
+    const {d, err} = await pantryRequest('shopList:update', {
+      id: item.id,
+      itemNumber: quantity,
+      name,
     });
+    setSaving(false);
+    if (!d) {
+      reportFailure(err, 'Nie udało się zaktualizować');
+      return false;
+    }
+    dispatch(updateShopListItem(d));
     bottomSheetRef.current?.close();
+    setEditingItem(null);
+    return true;
+  };
+
+  const handleRenameStorage = async () => {
+    if (!renameChoice) return;
+    const {item, name, quantity} = renameChoice;
+    setRenameChoice(null);
+    if (!(await submitShopListEdit(item, name, quantity))) return;
+    const {d, err} = await pantryRequest('storage:update', {
+      id: item.storageId,
+      name,
+    });
+    if (d) dispatch(updateStorageItem(d));
+    else reportFailure(err, 'Nie udało się zmienić nazwy w magazynie');
+  };
+
+  const handleRenameUnlink = async () => {
+    if (!renameChoice) return;
+    const {item, name, quantity} = renameChoice;
+    setRenameChoice(null);
+    const deleted = await pantryRequest('shopList:delete', {id: item.id});
+    if (!deleted.d) return reportFailure(deleted.err, 'Nie udało się odłączyć');
+    dispatch(removeShopListItem(item.id));
+    const {d, err} = await pantryRequest('shopList:create', {
+      name,
+      itemNumber: quantity,
+    });
+    if (d) dispatch(addShopListItem(d));
+    else reportFailure(err, 'Usunięto, ale nie udało się utworzyć nowego');
     setEditingItem(null);
   };
 
-  const handleRenameStorage = () => {
-    if (!renameChoice) return;
-    const {item, name, quantity} = renameChoice;
-    submitShopListEdit(item, name, quantity);
-    dispatch(updateStorageItem({id: item.storageId!, name}));
+  const retry = () => {
     const socket = getSocket();
-    if (!socket) return;
-    socket.emit('storage:update', {id: item.storageId, name}, (res: any) => {
-      if (res.err) dispatch(setSnackbar({msg: 'Nie udało się zmienić nazwy w magazynie', type: 'error'}));
-    });
-    setRenameChoice(null);
+    if (socket?.connected) refreshPantry(dispatch);
+    else if (socket) {
+      dispatch(setSnackbar({msg: 'Ponawiam połączenie…', type: 'info'}));
+      socket.connect();
+    } else reportFailure('offline', '');
   };
-
-  const handleRenameUnlink = () => {
-    if (!renameChoice) return;
-    const {item, name, quantity} = renameChoice;
-    const socket = getSocket();
-    if (!socket) return;
-    socket.emit('shopList:delete', {id: item.id}, (res: any) => {
-      if (!res.err) {
-        dispatch(removeShopListItem(item.id));
-        socket.emit('shopList:create', {name, itemNumber: quantity}, (createRes: any) => {
-          if (!createRes.err) dispatch(addShopListItem(createRes.d));
-          else dispatch(setSnackbar({msg: 'Usunięto, ale nie udało się utworzyć nowego', type: 'error'}));
-        });
-      } else dispatch(setSnackbar({msg: 'Nie udało się odłączyć', type: 'error'}));
-    });
-    bottomSheetRef.current?.close();
-    setEditingItem(null);
-    setRenameChoice(null);
-  };
-
-  const sections = useMemo(() => {
-    const result: {title: string; data: EnrichedShopItem[]}[] = [{title: 'list', data: activeItems}];
-    if (boughtList.length > 0)
-      result.push({title: 'bought', data: boughtOpen ? boughtList : []});
-    return result;
-  }, [activeItems, boughtList, boughtOpen]);
 
   return (
     <View style={[styles.root, {backgroundColor: t.colors.background}]}>
       <Searchbar
-        placeholder="Szukaj"
+        placeholder="Szukaj na liście"
         value={search}
         onChangeText={setSearch}
         style={styles.search}
       />
-
+      {syncStatus === 'offline' || syncStatus === 'error' ? (
+        <View style={[styles.notice, {backgroundColor: t.colors.warningLight}]}>
+          <Icon
+            source="cloud-off-outline"
+            size={20}
+            color={t.colors.textPrimary}
+          />
+          <Text style={styles.flex} accessibilityLiveRegion="polite">
+            {syncStatus === 'offline'
+              ? 'Brak połączenia z listą.'
+              : 'Nie udało się odświeżyć listy.'}{' '}
+            Dane mogą być nieaktualne.
+          </Text>
+          <Button compact onPress={retry}>
+            Ponów
+          </Button>
+        </View>
+      ) : syncStatus === 'loading' ? (
+        <ProgressBar indeterminate />
+      ) : null}
       <SectionList
         sections={sections}
-        keyExtractor={(item, index) => item.id?.toString() ?? `bought-${index}`}
+        extraData={now}
+        keyExtractor={item => String(item.id)}
+        keyboardShouldPersistTaps="handled"
+        ListHeaderComponent={
+          !searching && !active.length && syncStatus === 'ready' ? (
+            <View style={styles.empty}>
+              <Icon
+                source={
+                  bought.length ? 'check-circle-outline' : 'basket-outline'
+                }
+                color={bought.length ? t.colors.success : t.colors.primary}
+                size={36}
+              />
+              <Text variant="titleMedium">
+                {bought.length
+                  ? 'Wszystko kupione'
+                  : 'Lista zakupów jest pusta'}
+              </Text>
+            </View>
+          ) : null
+        }
+        ListEmptyComponent={
+          searching && syncStatus === 'ready' ? (
+            <Text variant="bodyLarge" style={styles.noMatches}>
+              Brak pasujących produktów
+            </Text>
+          ) : null
+        }
         renderSectionHeader={({section}) => {
-          if (section.title === 'bought') return (
-            <TouchableOpacity
-              onPress={() => setBoughtOpen(prev => !prev)}
-              style={[styles.boughtHeader, {backgroundColor: t.colors.surfaceVariant}]}
-            >
-              <Text variant="titleSmall" style={{color: t.colors.textSecondary}}>
-                Kupione ({boughtList.length})
-              </Text>
-              <Text style={{color: t.colors.textSecondary}}>
-                {boughtOpen ? '▲' : '▼'}
-              </Text>
-            </TouchableOpacity>
-          );
-          return null;
-        }}
-        renderItem={({item, section}) => {
-          if (section.title === 'bought') return (
-            <SwipeableRow onDelete={() => setDeleteItem(item)}>
-              <View style={[styles.row, {backgroundColor: t.colors.surface, opacity: 0.6}]}>
-                <Checkbox
-                  status="checked"
-                  onPress={() => handleUncheckBought(item)}
-                  color={t.colors.success}
-                />
-                <Text
-                  variant="bodyLarge"
-                  style={[styles.boughtText, {color: t.colors.textSecondary}]}
-                >
-                  {item.name}
-                </Text>
-                <Text variant="bodySmall" style={{color: t.colors.textTertiary}}>
-                  {item.itemNumber} {item.unit}
-                </Text>
-              </View>
-              <Divider />
-            </SwipeableRow>
-          );
-          const shopItem = item;
+          const history = section.key === 'bought';
           return (
-            <SwipeableRow onDelete={() => setDeleteItem(shopItem)}>
-              <View style={[styles.row, {backgroundColor: t.colors.surface}]}>
-                <Checkbox
-                  status="unchecked"
-                  onPress={() => handleCheckItem(shopItem)}
-                  color={t.colors.primary}
-                />
-                <Pressable onPress={() => openEdit(shopItem)} style={{flex: 1}}>
-                  <Text variant="bodyLarge">{shopItem.name}</Text>
+            <View
+              style={[styles.section, {backgroundColor: t.colors.background}]}
+            >
+              <Text
+                variant="titleMedium"
+                style={styles.title}
+                accessibilityRole="header"
+              >
+                {history
+                  ? `Kupione (${bought.length})`
+                  : `Do kupienia (${active.length})`}
+              </Text>
+              {history && canExpand && (
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityState={{expanded: boughtOpen}}
+                  onPress={() => setBoughtOpen(value => !value)}
+                  style={styles.expand}
+                >
+                  <Text variant="labelLarge" style={{color: t.colors.primary}}>
+                    {boughtOpen ? 'Zwiń' : 'Pokaż wszystkie'}
+                  </Text>
+                  <Icon
+                    source={boughtOpen ? 'chevron-up' : 'chevron-down'}
+                    size={20}
+                    color={t.colors.primary}
+                  />
                 </Pressable>
-                <Stepper
-                  value={shopItem.itemNumber}
-                  unit={shopItem.unit}
-                  step={shopItem.step}
-                  onChange={v => handleQuantityChange(shopItem, v)}
-                  min={0}
-                />
+              )}
+            </View>
+          );
+        }}
+        renderItem={({item}) => {
+          const checked = Boolean(item.boughtAt);
+          const busy = pending.includes(item.id);
+          return (
+            <SwipeableRow onDelete={() => setDeleteItem(item)}>
+              <View style={[styles.row, {backgroundColor: t.colors.surface}]}>
+                <Pressable
+                  accessibilityRole="checkbox"
+                  accessibilityLabel={item.name}
+                  accessibilityState={{checked, busy}}
+                  disabled={busy}
+                  onPress={() => toggleBought(item)}
+                  style={styles.check}
+                >
+                  {busy ? (
+                    <ActivityIndicator size={20} />
+                  ) : (
+                    <Icon
+                      source={
+                        checked ? 'checkbox-marked' : 'checkbox-blank-outline'
+                      }
+                      size={24}
+                      color={
+                        checked ? t.colors.success : t.colors.textSecondary
+                      }
+                    />
+                  )}
+                </Pressable>
+                {checked ? (
+                  <>
+                    <View style={styles.flex}>
+                      <Text variant="bodyLarge">{item.name}</Text>
+                      <Text
+                        variant="bodySmall"
+                        style={{color: t.colors.textSecondary}}
+                      >
+                        {item.itemNumber} {item.unit || 'szt.'}
+                      </Text>
+                    </View>
+                    <Text
+                      variant="labelLarge"
+                      style={{color: t.colors.textPrimary}}
+                    >
+                      {purchaseAge(item.boughtTime, now)}
+                    </Text>
+                  </>
+                ) : (
+                  <>
+                    <Pressable
+                      onPress={() => openEdit(item)}
+                      style={styles.flex}
+                    >
+                      <Text variant="bodyLarge">{item.name}</Text>
+                    </Pressable>
+                    <Stepper
+                      value={item.itemNumber}
+                      unit={item.unit}
+                      step={item.step}
+                      onChange={v => handleQuantityChange(item, v)}
+                      min={0}
+                    />
+                  </>
+                )}
               </View>
               <Divider />
             </SwipeableRow>
           );
         }}
         contentContainerStyle={styles.list}
-        ListEmptyComponent={
-          <View style={styles.empty}>
-            <Text variant="bodyLarge" style={{color: t.colors.textSecondary}}>
-              Lista zakupów jest pusta
-            </Text>
-          </View>
-        }
       />
-
-      {fabBottom !== null && <View style={[styles.fabColumn, {bottom: fabBottom}]}>
-        <FAB
-          icon="format-list-numbered"
-          onPress={() => router.back()}
-          style={[styles.fab, {backgroundColor: t.colors.primary}]}
-          color={t.colors.onPrimary}
-          size="medium"
-        />
-        <FAB
-          icon="plus"
-          onPress={openCreate}
-          style={[styles.fab, {backgroundColor: t.colors.primary}]}
-          color={t.colors.onPrimary}
-          size="medium"
-        />
-      </View>}
+      <View
+        style={[
+          styles.actions,
+          {paddingBottom: insets.bottom + 12, borderColor: t.colors.outline},
+        ]}
+      >
+        <Button
+          mode="text"
+          icon="arrow-left"
+          onPress={() => router.dismissTo('/storage')}
+        >
+          Spiżarnia
+        </Button>
+        <Button mode="contained" icon="plus" onPress={openCreate}>
+          Dodaj produkt
+        </Button>
+      </View>
 
       <BottomSheet
         ref={bottomSheetRef}
@@ -365,7 +496,11 @@ export default function ShopListScreen() {
                 onChangeText={setEditName}
                 style={[
                   styles.drawerInput,
-                  {backgroundColor: t.colors.surfaceVariant, color: t.colors.textPrimary, minHeight: 0},
+                  {
+                    backgroundColor: t.colors.surfaceVariant,
+                    color: t.colors.textPrimary,
+                    minHeight: 0,
+                  },
                 ]}
                 placeholderTextColor={t.colors.textTertiary}
                 placeholder="Nazwa"
@@ -382,13 +517,21 @@ export default function ShopListScreen() {
                 />
               </View>
               <View style={styles.editButtons}>
-                <Button mode="outlined" onPress={() => {
-                  bottomSheetRef.current?.close();
-                  setEditingItem(null);
-                }}>
+                <Button
+                  mode="outlined"
+                  onPress={() => {
+                    bottomSheetRef.current?.close();
+                    setEditingItem(null);
+                  }}
+                >
                   Przerwij
                 </Button>
-                <Button mode="contained" onPress={handleEditSubmit}>
+                <Button
+                  mode="contained"
+                  onPress={handleEditSubmit}
+                  disabled={saving}
+                  loading={saving}
+                >
                   Zapisz
                 </Button>
               </View>
@@ -398,16 +541,25 @@ export default function ShopListScreen() {
               <BottomSheetTextInput
                 placeholder="kminek, mleko, gruszki 2kg, chleb"
                 value={drawerText}
+                editable={!adding}
                 onChangeText={setDrawerText}
                 multiline
                 numberOfLines={3}
                 style={[
                   styles.drawerInput,
-                  {backgroundColor: t.colors.surfaceVariant, color: t.colors.textPrimary},
+                  {
+                    backgroundColor: t.colors.surfaceVariant,
+                    color: t.colors.textPrimary,
+                  },
                 ]}
                 placeholderTextColor={t.colors.textTertiary}
               />
-              <Button mode="contained" onPress={handleDrawerSubmit}>
+              <Button
+                mode="contained"
+                onPress={handleDrawerSubmit}
+                loading={adding}
+                disabled={adding}
+              >
                 Dodaj
               </Button>
             </>
@@ -415,7 +567,7 @@ export default function ShopListScreen() {
         </BottomSheetView>
       </BottomSheet>
 
-      <CustomModal
+      <ConfirmationModal
         visible={!!deleteItem}
         title="Potwierdź usunięcie"
         content={`Czy na pewno chcesz usunąć "${deleteItem?.name}"?`}
@@ -424,7 +576,7 @@ export default function ShopListScreen() {
         loading={deleting}
       />
 
-      <CustomModal
+      <ConfirmationModal
         visible={!!renameChoice}
         title="Zmiana nazwy"
         content={
@@ -438,9 +590,7 @@ export default function ShopListScreen() {
             <Button mode="outlined" onPress={handleRenameUnlink}>
               Utwórz nowy (odłącz)
             </Button>
-            <Button onPress={() => setRenameChoice(null)}>
-              Anuluj
-            </Button>
+            <Button onPress={() => setRenameChoice(null)}>Anuluj</Button>
           </View>
         }
       />
@@ -452,44 +602,57 @@ const styles = StyleSheet.create({
   root: {
     flex: 1,
   },
-  search: {
-    margin: sizes.md,
+  flex: {flex: 1},
+  search: {marginHorizontal: sizes.xl, marginVertical: sizes.lg},
+  notice: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: sizes.xl,
+    paddingVertical: sizes.lg,
+    gap: sizes.lg,
   },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 10,
-    paddingHorizontal: sizes.md,
+    minHeight: 60,
+    paddingVertical: sizes.md,
+    paddingLeft: sizes.md,
+    paddingRight: sizes.xl,
+    gap: sizes.md,
   },
-  list: {
-    paddingBottom: 100,
-  },
-  empty: {
-    flex: 1,
+  check: {
+    width: 48,
+    height: 48,
+    alignItems: 'center',
     justifyContent: 'center',
-    alignItems: 'center',
-    paddingTop: 100,
   },
-  boughtHeader: {
+  list: {paddingBottom: sizes.xl},
+  empty: {alignItems: 'center', paddingVertical: sizes.xl, gap: sizes.lg},
+  noMatches: {textAlign: 'center', marginTop: sizes.xxl},
+  title: {fontWeight: '600'},
+  section: {
     flexDirection: 'row',
+    alignItems: 'center',
     justifyContent: 'space-between',
+    paddingHorizontal: sizes.xl,
+    minHeight: 52,
+    alignContent: 'center',
+    flexWrap: 'wrap',
+  },
+  expand: {
+    flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 10,
-    paddingHorizontal: sizes.md,
-    marginTop: sizes.lg,
+    minHeight: 48,
+    gap: sizes.md,
   },
-  boughtText: {
-    flex: 1,
-    textDecorationLine: 'line-through',
-  },
-  fabColumn: {
-    position: 'absolute',
-    right: 16,
-    gap: 12,
+  actions: {
+    flexDirection: 'row',
     alignItems: 'center',
-  },
-  fab: {
-    borderRadius: 16,
+    justifyContent: 'space-between',
+    flexWrap: 'wrap',
+    paddingHorizontal: sizes.xl,
+    paddingTop: 12,
+    borderTopWidth: StyleSheet.hairlineWidth,
   },
   drawerContent: {
     padding: 20,

@@ -4,6 +4,9 @@ import {
   appHeaderStatusOptions,
 } from '@/components/navigation/AppHeaderTitle';
 
+// Give direct links the same native Back destination as a tap in the pantry.
+export const unstable_settings = {initialRouteName: 'index'};
+
 export default function Layout() {
   return (
     <Stack
