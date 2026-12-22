@@ -1,0 +1,51 @@
+> Task :checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :compileKotlin UP-TO-DATE
+> Task :compileJava NO-SOURCE
+> Task :processResources NO-SOURCE
+> Task :classes UP-TO-DATE
+
+> Task :validateHoldout
+FN h002 (CARD_PAYMENT)
+FIELD h003 (BLIK_PAYMENT)
+FIELD h005 (CARD_PAYMENT)
+FN h006 (CARD_PAYMENT)
+FN h008 (BLIK_PAYMENT)
+FIELD h012 (BLIK_PAYMENT)
+FN h013 (CARD_PAYMENT)
+FIELD h014 (CARD_PAYMENT)
+FIELD h015 (CARD_PAYMENT)
+FN h016 (CARD_PAYMENT)
+FN h017 (BLIK_PAYMENT)
+FN h021 (BLIK_PAYMENT)
+FN h024 (CARD_PAYMENT)
+FP h046 (NONE)
+FP h050 (NONE)
+FN h052 (CARD_PAYMENT)
+FIELD h053 (BLIK_PAYMENT)
+FIELD h054 (CARD_PAYMENT)
+FIELD h056 (CARD_PAYMENT)
+FIELD h057 (BLIK_PAYMENT)
+FIELD h060 (CARD_PAYMENT)
+FIELD h061 (CARD_PAYMENT)
+FN h062 (BLIK_PAYMENT)
+FIELD h067 (BLIK_PAYMENT)
+FIELD h068 (CARD_PAYMENT)
+FN h070 (CARD_PAYMENT)
+FIELD h072 (BLIK_PAYMENT)
+FN h073 (CARD_PAYMENT)
+FIELD h074 (CARD_PAYMENT)
+Overall: TP=38 FP=2 FN=12 TN=48 | precision 95.00% (38/40); recall 76.00% (38/50); F1 84.44% (76/90)
+  TP fields: amount 100.00% (38/38); currency 97.37% (37/38); class 76.32% (29/38); merchant exact 86.84% (33/38); merchant known 80.77% (21/26); unexpected merchants 0
+Language EN: TP=21 FP=0 FN=4 TN=25 | precision 100.00% (21/21); recall 84.00% (21/25); F1 91.30% (42/46)
+  TP fields: amount 100.00% (21/21); currency 95.24% (20/21); class 71.43% (15/21); merchant exact 85.71% (18/21); merchant known 80.00% (12/15); unexpected merchants 0
+Language PL: TP=17 FP=2 FN=8 TN=23 | precision 89.47% (17/19); recall 68.00% (17/25); F1 77.27% (34/44)
+  TP fields: amount 100.00% (17/17); currency 100.00% (17/17); class 82.35% (14/17); merchant exact 88.24% (15/17); merchant known 81.82% (9/11); unexpected merchants 0
+Expected class BLIK_PAYMENT: TP=6 FP=0 FN=4 TN=0 | precision 100.00% (6/6); recall 60.00% (6/10); F1 75.00% (12/16)
+  TP fields: amount 100.00% (6/6); currency 100.00% (6/6); class 0.00% (0/6); merchant exact 100.00% (6/6); merchant known 100.00% (4/4); unexpected merchants 0
+Expected class CARD_PAYMENT: TP=32 FP=0 FN=8 TN=0 | precision 100.00% (32/32); recall 80.00% (32/40); F1 88.89% (64/72)
+  TP fields: amount 100.00% (32/32); currency 96.88% (31/32); class 90.63% (29/32); merchant exact 84.38% (27/32); merchant known 77.27% (17/22); unexpected merchants 0
+Expected class NONE: TP=0 FP=2 FN=0 TN=48 | precision 0.00% (0/2); recall n/a; F1 0.00% (0/2)
+  TP fields: amount n/a; currency n/a; class n/a; merchant exact n/a; merchant known n/a; unexpected merchants 0
+
+BUILD SUCCESSFUL in 954ms
+2 actionable tasks: 1 executed, 1 up-to-date
