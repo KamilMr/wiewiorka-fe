@@ -1,0 +1,100 @@
+h001	com.synthetic.zurawin	PL	Karta •• 6421	W Piekarnia Ziarno zapłacono kartą 18,40 PLN. Dostępne środki: 612,88 PLN.	CARD_PAYMENT	18.40	PLN	Piekarnia Ziarno	Kwota zakupu, nie saldo.
+h002	com.synthetic.wydma	PL	Rozliczono płatność kartą	Kwota zakupu: 14,70 EUR\nSprzedawca: Café Północ\nObciążenie rachunku: 63,09 PLN	CARD_PAYMENT	14.70	EUR	Café Północ	Oryginalna kwota zakupu przed przewalutowaniem.
+h003	com.synthetic.latarniakasa	PL	Płatność BLIK zakończona	Kwota: 32,90 PLN\nSprzedawca: Kiosk pod Zegarem	BLIK_PAYMENT	32.90	PLN	Kiosk pod Zegarem	Zakończony zakup BLIK z podanym sprzedawcą.
+h004	com.synthetic.lnianyportfel	PL	Twoja karta została obciążona	Zaksięgowano −79,95 PLN za zakupy. Identyfikator operacji: 483501.	CARD_PAYMENT	79.95	PLN	~	Zaksięgowany wydatek ze znakiem minus.
+h005	com.synthetic.wydma	PL	Zakup kartą rozliczony	1 249,00 PLN • Sprzedawca: Optyk Szkło • Karta kończąca się na 1087	CARD_PAYMENT	1249.00	PLN	Optyk Szkło	Wąska spacja nierozdzielająca grupuje tysiące.
+h006	com.synthetic.zurawin	PL	Rata pobrana z karty	Dzisiejsze obciążenie karty: 44,00 PLN. Pełna cena zakupów: 176,00 PLN.	CARD_PAYMENT	44.00	PLN	~	Pobrano ratę, nie pełną cenę.
+h007	com.synthetic.rzecznybank	PL	Płatność kartą • rozliczona	Sprzedawca: Muzeum Miedzi\nKwota zakupu: 1 200 CZK\nProwizja: 2,10 PLN	CARD_PAYMENT	1200	CZK	Muzeum Miedzi	Kwota zakupu w CZK, nie prowizja.
+h008	com.synthetic.latarniakasa	PL	BLIK • płatność w sklepie	6,80 PLN\nSprzedawca: Warzywniak Rosa	BLIK_PAYMENT	6.80	PLN	Warzywniak Rosa	Zwykły komunikat o płatności bez sygnału oczekiwania.
+h009	com.synthetic.lnianyportfel	PL	Opłacono kartą 0,99 PLN	Zakup w Czytelnia Kieszonkowa zapisano w historii karty.	CARD_PAYMENT	0.99	PLN	Czytelnia Kieszonkowa	Kwota jest w tytule, a sprzedawca w treści.
+h010	com.synthetic.zurawin	PL	Zakup kartą zakończony	Kwota: 39,00 zł • Saldo po operacji: 912,31 zł	CARD_PAYMENT	39.00	PLN	~	Kwota zakupu w złotych; brak nazwy sprzedawcy.
+h011	com.synthetic.wydma	PL	Obciążenie karty: 7,25 GBP	Płatność rozliczona. Sprzedawca: Fern & Finch.	CARD_PAYMENT	7.25	GBP	Fern & Finch	Jawna waluta i sprzedawca w osobnych polach.
+h012	com.synthetic.latarniakasa	PL	Zakup BLIK opłacony	24,50 PLN pobrano za zamówienie nr 38129. Odbiór jutro po 17:00.	BLIK_PAYMENT	24.50	PLN	~	Jutrzejszy jest odbiór, nie sama płatność.
+h013	com.synthetic.rzecznybank	PL	Rozliczenie transakcji kartą	Kwota zakupu: $12,50\nWaluta zakupu: CAD\nSprzedawca: Birch Corner	CARD_PAYMENT	12.50	CAD	Birch Corner	Jawny CAD rozstrzyga znaczenie znaku dolara.
+h014	com.synthetic.lnianyportfel	PL	Za bilet zapłacono kartą	−4,60 PLN • Sprzedawca: Kolej Wrzosowa • Bilet 70281	CARD_PAYMENT	4.60	PLN	Kolej Wrzosowa	Wydatek ze znakiem Unicode; numer biletu to nie kwota.
+h015	com.synthetic.zurawin	PL	Pobrano opłatę za subskrypcję	Kartę obciążono kwotą 21,00 PLN za bieżący miesiąc. Następna płatność 8 maja.	CARD_PAYMENT	21.00	PLN	~	Bieżące obciążenie jest zakończone.
+h016	com.synthetic.wydma	PL	Karta: płatność w terminalu	16,80 CHF\nSprzedawca: Atelier Brume	CARD_PAYMENT	16.80	CHF	Atelier Brume	Zwięzłe powiadomienie o płatności terminalowej.
+h017	com.synthetic.latarniakasa	PL	Płatność BLIK: 58,00 zł	Zapłacono za zamówienie. Oszczędność z kuponem: 12,00 zł.	BLIK_PAYMENT	58.00	PLN	~	Kwota faktycznie zapłacona zamiast rabatu.
+h018	com.synthetic.rzecznybank	PL	Płatność kartą rozliczona	Sprzedawca: Bar Żuraw\nKwota zakupu: 53,20 PLN\nNaliczony cashback: 1,06 PLN	CARD_PAYMENT	53.20	PLN	Bar Żuraw	Cashback ma niezależną etykietę.
+h019	com.synthetic.lnianyportfel	PL	Płatność kartą za parking	Pobrano 11,70 PLN. Postój do 16:45, strefa 3B.	CARD_PAYMENT	11.70	PLN	~	Kwota pobrania jest oddzielona od godziny i strefy.
+h020	com.synthetic.zurawin	PL	Zaksięgowano zakup kartą	2.480,30 PLN\nSprzedawca: Pracownia Obłok	CARD_PAYMENT	2480.30	PLN	Pracownia Obłok	Kropka grupuje tysiące, przecinek oddziela grosze.
+h021	com.synthetic.latarniakasa	PL	BLIK • płatność wykonana	Sprzedawca: Kwiaty Mięta\nNależność: PLN 27,40	BLIK_PAYMENT	27.40	PLN	Kwiaty Mięta	Kod waluty przed kwotą zakończonej płatności.
+h022	com.synthetic.wydma	PL	Masz nową płatność kartą	Zapłacono 8,30 €; terminal 7812. Saldo rachunku: 485,00 PLN.	CARD_PAYMENT	8.30	EUR	~	Symbol euro przy zakupie ma pierwszeństwo przed saldem.
+h023	com.synthetic.rzecznybank	PL	Karta • zakup zakończony	Pobrano $3,80 w Orbit Snacks.	CARD_PAYMENT	3.80	USD	Orbit Snacks	Sam znak dolara oznacza USD.
+h024	com.synthetic.lnianyportfel	PL	Potwierdzenie płatności kartą	Kwota biletu: 9,00 PLN. Zapłacono kartą: 10,00 PLN (z opłatą serwisową).	CARD_PAYMENT	10.00	PLN	~	Jednoznacznie wskazana kwota zapłacona obejmuje opłatę.
+h025	com.synthetic.zurawin	PL	Płatność kartą rozliczona ✅	Kwota: 2 300 JPY\nSprzedawca: Paper Crane Books	CARD_PAYMENT	2300	JPY	Paper Crane Books	Rozliczony zakup w jenach bez części dziesiętnej.
+h026	com.synthetic.wydma	PL	Płać kartą, odbierz zniżkę	Zapłać 40,00 PLN lub więcej w weekend, a dostaniesz kupon 10,00 PLN.	NONE	~	~	~	Warunkowa reklama, nie dokonany zakup.
+h027	com.synthetic.latarniakasa	PL	BLIK: potwierdź płatność	Żądanie na 63,90 PLN wygasa za 90 sekund. Otwórz aplikację, aby zatwierdzić.	NONE	~	~	~	Prośba o autoryzację, nie potwierdzenie płatności.
+h028	com.synthetic.lnianyportfel	PL	Płatność kartą: 119,00 PLN	Nie udało się dokończyć zakupu. Terminal odrzucił transakcję.	NONE	~	~	~	Niepowodzenie w treści ma pierwszeństwo przed nagłówkiem.
+h029	com.synthetic.zurawin	PL	Blokada środków na karcie	Hotel zabezpieczył 300,00 PLN. Końcowa płatność nastąpi przy wymeldowaniu.	NONE	~	~	~	Blokada i przyszła płatność, bez rozliczonego wydatku.
+h030	com.synthetic.rzecznybank	PL	Karta: zwrot zakupu	Na kartę zwrócono 17,50 PLN za zakup w Kiosk Modrzew.	NONE	~	~	~	Zwrot nie jest wydatkiem.
+h031	com.synthetic.listonosz	PL	Wiadomość od Igi	Hej, zapłaciłam kartą 48,00 PLN za tort. Ty nic nie musisz dopłacać.	NONE	~	~	~	Prywatna wiadomość o cudzym zakupie.
+h032	com.synthetic.latarniakasa	PL	BLIK: płatność na 19,00 PLN	Nie pobrano środków; kod wygasł, zanim sklep potwierdził zakup.	NONE	~	~	~	Próba wygasła bez pobrania środków.
+h033	com.synthetic.wydma	PL	Zakup kartą za 35,00 PLN	Status: oczekuje na potwierdzenie sklepu. Kwota może ulec zmianie.	NONE	~	~	~	Stan oczekujący nie oznacza zakończonej płatności.
+h034	com.synthetic.zurawin	PL	Wpłata na rachunek	Otrzymano 2 420,00 PLN. Tytuł: wynagrodzenie za luty.	NONE	~	~	~	Wpływ, nie wydatek.
+h035	com.synthetic.rzecznybank	PL	Przelew między Twoimi kontami	Przeniesiono 250,00 PLN z rachunku głównego na Twój rachunek oszczędnościowy.	NONE	~	~	~	Przelew własny nigdy nie kwalifikuje się.
+h036	com.synthetic.lnianyportfel	PL	Wypłata z bankomatu zakończona	Bankomat wydał 200,00 PLN. Prowizja: 0,00 PLN.	NONE	~	~	~	Wypłaty z bankomatu są domyślnie wyłączone.
+h037	com.synthetic.wydma	PL	Przelew wychodzący wykonany	Przelano 62,00 PLN do Fundacja Torf. Tytuł: składka.	NONE	~	~	~	Przelewy wychodzące są domyślnie wyłączone.
+h038	com.synthetic.koszyknadmorzem	PL	„Zapłacono 49,00 PLN” na ekranie?	Tak wygląda nowy widok płatności. Kup teraz z darmową dostawą.	NONE	~	~	~	Reklama przytacza przykładową płatność.
+h039	com.synthetic.latarniakasa	PL	Płatność BLIK rozliczona	Kwota płatności: 72,40 • Sprzedawca: Księgarnia Wstęga	NONE	~	~	~	Nie podano waluty i nie ma domyślnej.
+h040	com.synthetic.rzecznybank	PL	Rozliczono płatność kartą	Kwota zakupu: 0,00 PLN. Karta •• 2984.	NONE	~	~	~	Kwota zerowa.
+h041	com.synthetic.zurawin	PL	Kartą zapłacono w sklepie	Kwota zakupu: 15,8,90 PLN\nSprzedawca: Targ Szafran	NONE	~	~	~	Kwota ma niepoprawne separatory.
+h042	com.synthetic.lnianyportfel	PL	Zakup kartą rozliczony	Kwota zakupu: 28,00 kr\nSprzedawca: Fjord Papir	NONE	~	~	~	Sam symbol kr nie identyfikuje waluty.
+h043	com.synthetic.wydma	PL	Płatność kartą zakończona	Obciążono kartę. Kwota zakupu: 56,00 PLN / 76,00 PLN.	NONE	~	~	~	Dwie sprzeczne kwoty zakupu bez rozróżnienia.
+h044	com.synthetic.rzecznybank	PL	Anulowano zakup kartą	Płatność 84,50 PLN została anulowana, a blokada zdjęta.	NONE	~	~	~	Anulowanie i zwolnienie blokady nie są wydatkiem.
+h045	com.synthetic.koszyknadmorzem	PL	W koszyku: 89,90 PLN	Karta •• 5526 jest zapisana. Dokończ zakup do północy.	NONE	~	~	~	Koszyk i zapisana karta nie dowodzą płatności.
+h046	com.synthetic.listonosz	PL	Wiadomość od Michała	Mama pyta, czy „pobrano z karty 22,40 PLN” to dobry tekst do naszej makiety.	NONE	~	~	~	Prywatna wzmianka cytuje tekst makiety.
+h047	com.synthetic.zurawin	PL	Opłata odnowieniowa: 29,00 PLN	Kartę obciążymy za trzy dni. Nadal możesz zrezygnować.	NONE	~	~	~	Przyszłe obciążenie, nie pobrana subskrypcja.
+h048	com.synthetic.lnianyportfel	PL	Karta •• 4328: limit dzienny	Pozostało 350,00 PLN z limitu 500,00 PLN. Zmień limit w ustawieniach.	NONE	~	~	~	Limity karty, bez pojedynczej płatności.
+h049	com.synthetic.latarniakasa	PL	BLIK: wycofano płatność	Operacja na 9,90 PLN została odwrócona przed rozliczeniem.	NONE	~	~	~	Wycofana operacja nie potwierdza wydatku.
+h050	com.synthetic.wydma	PL	Szacunkowa opłata za kurs	Trasa do dworca: 36–42 PLN. Karta zostanie obciążona po przejeździe.	NONE	~	~	~	Szacunek kosztu i przyszłe obciążenie.
+h051	com.synthetic.mosswallet	EN	Card purchase posted	Available balance: £204.31\nPurchase: £8.20\nMerchant: Juniper Counter	CARD_PAYMENT	8.20	GBP	Juniper Counter	Purchase amount follows a separately labelled balance.
+h052	com.synthetic.slatebank	EN	Your card payment has settled	Merchant: Atelier des Pins • Purchase: EUR 18.60 • Billed to card: USD 20.34	CARD_PAYMENT	18.60	EUR	Atelier des Pins	Use the purchase currency, not the billed conversion.
+h053	com.synthetic.lanternpay	EN	BLIK payment complete	Paid PLN 42.80\nMerchant: Lime Bike Repair	BLIK_PAYMENT	42.80	PLN	Lime Bike Repair	Completed BLIK purchase in an English notification.
+h054	com.synthetic.embercard	EN	Card charged for this month's instalment	Charged: $28.25 • Plan total: $113.00 • 2 of 4 instalments	CARD_PAYMENT	28.25	USD	~	Current charge, not the plan total.
+h055	com.synthetic.harborledger	EN	Card purchase settled ✅	−1,640.00 USD\nMerchant: Willow Audio\nCard ending 6312	CARD_PAYMENT	1640.00	USD	Willow Audio	Unicode minus is removed from the debited amount.
+h056	com.synthetic.mosswallet	EN	Card purchase: 3 600 JPY	Posted to card • Merchant: Koi Stationery	CARD_PAYMENT	3600	JPY	Koi Stationery	Whole yen amount with a narrow nonbreaking thousands separator.
+h057	com.synthetic.lanternpay	EN	BLIK payment • PLN 12.35	Merchant: Alder Lunchroom\nOrder 6032	BLIK_PAYMENT	12.35	PLN	Alder Lunchroom	Plain BLIK payment text with no conflicting status.
+h058	com.synthetic.slatebank	EN	Card payment recorded	€6.40 paid for parking. Bay 18, expires at 14:25.	CARD_PAYMENT	6.40	EUR	~	Future parking expiry does not affect the completed payment.
+h059	com.synthetic.harborledger	EN	Paid by card	Merchant: Sør Café\nPurchase amount: 95.00 NOK\nRewards earned: 5 points	CARD_PAYMENT	95.00	NOK	Sør Café	Merchant casing and Unicode spelling are preserved.
+h060	com.synthetic.embercard	EN	Card payment settled: $14.50	Purchase currency: AUD\nMerchant: Paperbark Pantry	CARD_PAYMENT	14.50	AUD	Paperbark Pantry	Explicit AUD disambiguates the dollar sign.
+h061	com.synthetic.mosswallet	EN	Renewal charged to your card	We took £4.99 for this month's subscription. Next renewal is on 12 June.	CARD_PAYMENT	4.99	GBP	~	Current recurring charge is completed.
+h062	com.synthetic.lanternpay	EN	BLIK purchase successful	You paid 23.00 PLN. The voucher covered another 5.00 PLN.	BLIK_PAYMENT	23.00	PLN	~	Voucher contribution is not the charged amount.
+h063	com.synthetic.slatebank	EN	Card transaction posted	Card •• 6120 | Purchase: 1,015.75 CAD | Merchant: Cedar Loom	CARD_PAYMENT	1015.75	CAD	Cedar Loom	Grouped amount in a pipe-delimited layout.
+h064	com.synthetic.harborledger	EN	You paid $2.05 by card	Purchase recorded. Cash reward credited: $0.10.	CARD_PAYMENT	2.05	USD	~	Purchase has precedence over the cash reward.
+h065	com.synthetic.embercard	EN	Card purchase completed	Merchant: Rye & Ember\nAmount paid: CHF 24.50\nReceipt: 580194	CARD_PAYMENT	24.50	CHF	Rye & Ember	Nonbreaking space between ISO code and amount.
+h066	com.synthetic.mosswallet	EN	Debit card payment • posted	£0.79 paid at Acorn Press. Ref 743208.	CARD_PAYMENT	0.79	GBP	Acorn Press	The at-clause identifies the merchant, not the reference.
+h067	com.synthetic.lanternpay	EN	BLIK: checkout paid	Merchant: Reed Market\nTotal collected: PLN 101.09\nPickup window: 10–12	BLIK_PAYMENT	101.09	PLN	Reed Market	Pickup time range is unrelated to the completed charge.
+h068	com.synthetic.slatebank	EN	Card payment in store	USD 31.40 • Merchant: Copper Kite • Card ending 0916	CARD_PAYMENT	31.40	USD	Copper Kite	Plain in-store payment wording with no contradictory status.
+h069	com.synthetic.harborledger	EN	Card purchase posted	Purchase: 460.00 CZK\nForeign transaction fee: 0.30 EUR\nMerchant: Tram Stop Books	CARD_PAYMENT	460.00	CZK	Tram Stop Books	The labelled fee is not the purchase amount.
+h070	com.synthetic.embercard	EN	Your ticket was paid by card	Total charged: EUR 13.00, including a EUR 1.50 booking fee.	CARD_PAYMENT	13.00	EUR	~	Total charged, not the included booking fee.
+h071	com.synthetic.mosswallet	EN	Settled card debit • 16:08	Merchant: NORTH PIER CYCLES\nAmount: -37.60 GBP	CARD_PAYMENT	37.60	GBP	NORTH PIER CYCLES	Keep merchant uppercase and normalize the debit sign.
+h072	com.synthetic.lanternpay	EN	Payment made with BLIK	Order 9057 is paid. Amount collected: PLN 9.10.	BLIK_PAYMENT	9.10	PLN	~	An order number is not a merchant.
+h073	com.synthetic.slatebank	EN	Card purchase complete	Paid: 72.20 SEK (approx. €6.35) • Merchant: Cloudberry Print	CARD_PAYMENT	72.20	SEK	Cloudberry Print	A parenthesized estimate is not the original amount.
+h074	com.synthetic.harborledger	EN	15.60 NZD charged to your card	Payment posted • Merchant: Tōtara Corner	CARD_PAYMENT	15.60	NZD	Tōtara Corner	Amount in title and macron in merchant name.
+h075	com.synthetic.embercard	EN	Card payment posted	Balance after payment: USD 1,042.50\nAmount paid: USD 7.07\nTerminal: 5120	CARD_PAYMENT	7.07	USD	~	Balance preceding amount paid does not change the selection.
+h076	com.synthetic.mosswallet	EN	Card payment of £18.50	Still pending. This amount is not yet a completed charge.	NONE	~	~	~	Pending status overrides the purchase-like title.
+h077	com.synthetic.couponloft	EN	Paid $40 by card? Make it count	Spend $40 or more next week to unlock a $6 voucher. Terms apply.	NONE	~	~	~	A marketing question and future offer are not evidence of payment.
+h078	com.synthetic.riverchat	EN	Message from Noah	I paid €23.90 by card for our table. Don't send me anything.	NONE	~	~	~	Private message about someone else's spending.
+h079	com.synthetic.lanternpay	EN	BLIK payment request: PLN 22.00	Approve in the app to let the shop collect payment.	NONE	~	~	~	Approval is still required.
+h080	com.synthetic.slatebank	EN	Card payment at Lark Pantry	USD 17.50 was declined. Use a different card if you want to retry.	NONE	~	~	~	Declined transaction.
+h081	com.synthetic.harborledger	EN	Card payment reversed	The £61.20 charge was reversed and the funds are available again.	NONE	~	~	~	A reversal is not a new expense.
+h082	com.synthetic.embercard	EN	Card refund posted	EUR 31.50 returned to your card. Original purchase: EUR 63.00.	NONE	~	~	~	Neither the refund nor the quoted original price is a new purchase.
+h083	com.synthetic.mosswallet	EN	Card pre-authorisation: $125.00	The rental desk placed a temporary hold. Nothing has been charged.	NONE	~	~	~	Temporary hold with no completed spend.
+h084	com.synthetic.harborledger	EN	Transfer complete	Moved GBP 125.00 from your everyday account to your own savings pot.	NONE	~	~	~	Own-account transfer.
+h085	com.synthetic.slatebank	EN	ATM cash withdrawal complete	Cash dispensed: 80.00 EUR. No operator fee.	NONE	~	~	~	ATM withdrawals require opt-in.
+h086	com.synthetic.embercard	EN	Outgoing transfer sent	USD 220.00 transferred to Orchard Rent Co. Status: complete.	NONE	~	~	~	Outgoing transfers require opt-in.
+h087	com.synthetic.mosswallet	EN	Incoming funds posted	Payroll credit: GBP 1,850.00. Available now.	NONE	~	~	~	Income is not spending.
+h088	com.synthetic.couponloft	EN	Weekend preview • “Card charged €19.00”	That's our sample receipt. Sign up now for early access.	NONE	~	~	~	Quoted example in a promotion, not a real receipt.
+h089	com.synthetic.lanternpay	EN	BLIK purchase complete	Amount paid: 19.50\nMerchant: Wren Pantry	NONE	~	~	~	The payment method does not establish a missing currency.
+h090	com.synthetic.slatebank	EN	Card purchase posted	Amount: 0.00 USD\nMerchant: Fog & Fern	NONE	~	~	~	Zero amount is rejected even with a merchant.
+h091	com.synthetic.embercard	EN	Card purchase settled	Purchase amount: USD 3.2.10. Merchant: Candle Quay.	NONE	~	~	~	Multiple decimal separators make the amount malformed.
+h092	com.synthetic.harborledger	EN	Card payment complete	Purchase total: 145.00 kr. Merchant: Drift Paper.	NONE	~	~	~	Ambiguous currency symbol without an ISO code.
+h093	com.synthetic.mosswallet	EN	Purchase posted to your card	Purchase amount: £16.80 or £18.60. No final total shown.	NONE	~	~	~	Two unresolved candidates for the primary amount.
+h094	com.synthetic.couponloft	EN	Ready when you are • $47.00	Your saved card ends in 7021. Tap Pay to place the order.	NONE	~	~	~	Checkout prompt, not a charge.
+h095	com.synthetic.riverchat	EN	Message from Ada	Can you check my mockup? The bubble reads “Paid by card: $35.00”.	NONE	~	~	~	Private message quoting UI copy.
+h096	com.synthetic.lanternpay	EN	BLIK payment • PLN 72.00	Cancelled before confirmation. The balance has not changed.	NONE	~	~	~	Cancelled before completion.
+h097	com.synthetic.slatebank	EN	Upcoming subscription charge	Your card will be charged CAD 11.99 on 9 July. Review your plan before then.	NONE	~	~	~	Scheduled charge has not happened yet.
+h098	com.synthetic.harborledger	EN	Card limit updated	Daily limit is now AUD 450.00. Available card balance: AUD 287.30.	NONE	~	~	~	A limit and a balance do not describe an expense.
+h099	com.synthetic.embercard	EN	Fare estimate ready	Estimated ride: USD 14–19. We charge your card when the ride ends.	NONE	~	~	~	Estimate and future charge, not completed payment.
+h100	com.synthetic.mosswallet	EN	Card check successful	Merchant: Thimble Box\nTemporary verification hold: USD 1.00\nThis hold will drop off automatically.	NONE	~	~	~	Successful card verification is not a successful purchase.

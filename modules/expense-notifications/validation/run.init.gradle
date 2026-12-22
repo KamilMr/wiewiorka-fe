@@ -1,0 +1,11 @@
+// Kept separate from the original frozen test configuration.
+gradle.projectsEvaluated {
+    rootProject.tasks.register('validateHoldout', Exec) {
+        dependsOn rootProject.tasks.named('classes')
+        workingDir rootProject.projectDir
+        doFirst {
+            commandLine 'java', '--class-path', rootProject.sourceSets.main.runtimeClasspath.asPath,
+                'validation/Validation.java', 'validation/holdout.tsv'
+        }
+    }
+}
