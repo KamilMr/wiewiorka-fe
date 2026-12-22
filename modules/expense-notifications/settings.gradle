@@ -1,0 +1,10 @@
+pluginManagement {
+    repositories { google(); mavenCentral(); gradlePluginPortal() }
+}
+rootProject.name = 'expense-notifications'
+
+// Unit tests intentionally do not resolve AGP or require an Android SDK.
+if (providers.gradleProperty('withAndroid').isPresent()) {
+    include ':expense-notifications-android'
+    project(':expense-notifications-android').projectDir = file('platform-android')
+}

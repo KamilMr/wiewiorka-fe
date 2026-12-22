@@ -1,0 +1,160 @@
+pl-001	com.example.bank	pl	Płatność kartą	Zapłacono 17,43 zł w Sklepie Fikra.	CARD_PAYMENT	17.43	PLN	Sklepie Fikra	card_location
+pl-002	com.example.bank	pl	~	Kartą zapłacono -28,61 PLN. Dostępne środki: 714,32 PLN.	CARD_PAYMENT	28.61	PLN	~	signed_card_balance
+pl-003	com.example.card	pl	Karta obciążona	Kwota: EUR 9,27\nAkceptant: Punkt Zefik	CARD_PAYMENT	9.27	EUR	Punkt Zefik	card_title_multiline
+pl-004	com.example.card	pl	~	Zakup kartowy za 6,13 € został rozliczony.	CARD_PAYMENT	6.13	EUR	~	euro_symbol
+pl-005	com.example.bank	pl	Operacja na karcie	Obciążyliśmy kartę kwotą $12.34 za zakupy.	CARD_PAYMENT	12.34	USD	~	dollar_symbol
+pl-006	com.example.card	pl	~	Płatność kartą debetową: 41,07 PLN - Kram Pofik	CARD_PAYMENT	41.07	PLN	Kram Pofik	card_merchant_suffix
+pl-007	com.example.bank	pl	~	Do historii karty dopisano zakup na 1 248,37 zł.	CARD_PAYMENT	1248.37	PLN	~	space_grouping
+pl-008	com.example.card	pl	Zakup kartą	PLN 2 673,89 pobrano z karty.	CARD_PAYMENT	2673.89	PLN	~	nbsp_grouping
+pl-009	com.example.bank	pl	~	Terminal przyjął płatność kartą na kwotę 14 zł.	CARD_PAYMENT	14	PLN	~	integer_amount
+pl-010	com.example.card	pl	~	Kartą uregulowano należność za towar: GBP 5.63.	CARD_PAYMENT	5.63	GBP	~	currency_prefix
+pl-011	com.example.card	pl	~	Potwierdzamy zakup za 38,17 PLN opłacony kartą. Przyznany cashback: 0,57 PLN.	CARD_PAYMENT	38.17	PLN	~	incidental_cashback
+pl-012	com.example.bank	pl	Zakupy	Karta posłużyła do zapłaty 83,09 PLN. Sprzedawca: Koszyk Nufik.	CARD_PAYMENT	83.09	PLN	Koszyk Nufik	merchant_field
+pl-013	com.example.card	pl	~	Sprzedaż opłacona kartą kredytową; z karty zeszło CHF 19,73.	CARD_PAYMENT	19.73	CHF	~	credit_card_debit
+pl-014	com.example.bank	pl	~	Karta — zakup zbliżeniowy na 4,67 PLN.	CARD_PAYMENT	4.67	PLN	~	contactless_card
+pl-015	com.example.card	pl	Karta • 4321	Rozliczono płatność w wysokości 63,25 PLN.	CARD_PAYMENT	63.25	PLN	~	card_last_four
+pl-016	com.example.bank	pl	PŁATNOŚĆ KARTĄ: 52,81 PLN	~	CARD_PAYMENT	52.81	PLN	~	title_only_card
+pl-017	com.example.card	pl	~	Rozliczono kartą zakup za 7,40 EUR. Przeliczenie na walutę rachunku: 32,81 PLN.	CARD_PAYMENT	7.4	EUR	~	labeled_conversion
+pl-018	com.example.bank	pl	~	Z karty pobrano −16,29 zł za bilet.	CARD_PAYMENT	16.29	PLN	~	unicode_minus_card
+pl-019	com.example.wallet	pl	BLIK	Zapłacono BLIKIEM 26,47 zł w punkcie Bafik.	BLIK	26.47	PLN	punkt Bafik	blik_location
+pl-020	com.example.bank	pl	~	Płatność BLIK: PLN 13,59.	BLIK	13.59	PLN	~	blik_currency_first
+pl-021	com.example.bank	pl	~	Za zamówienie pobrano 72,31 PLN metodą BLIK.	BLIK	72.31	PLN	~	blik_method_tail
+pl-022	com.example.wallet	pl	Zrealizowano BLIK	Kwota zakupu 8,93 PLN\nSprzedawca: Stoisko Lufik	BLIK	8.93	PLN	Stoisko Lufik	blik_multiline_merchant
+pl-023	com.example.bank	pl	~	Zakup internetowy opłaciłeś BLIKIEM — 114,57 PLN.	BLIK	114.57	PLN	~	blik_over_online
+pl-024	com.example.wallet	pl	~	Kasjer przyjął zapłatę kodem BLIK w kwocie 21,67 PLN.	BLIK	21.67	PLN	~	blik_at_register
+pl-025	com.example.bank	pl	~	Płatność zbliżeniowa BLIK zakończona. Pobrano 33,41 PLN.	BLIK	33.41	PLN	~	blik_over_contactless
+pl-026	com.example.wallet	pl	~	Opłata za wejściówkę została rozliczona BLIKIEM: 54,17 PLN. Stan konta: 805,62 PLN.	BLIK	54.17	PLN	~	blik_balance
+pl-027	com.example.bank	pl	~	W historii płatności BLIK pojawił się zakup na zł 19,37.	BLIK	19.37	PLN	~	symbol_prefix
+pl-028	com.example.wallet	pl	~	BLIK — zapłata 6,87 PLN | Salon Kefik	BLIK	6.87	PLN	Salon Kefik	blik_merchant_suffix
+pl-029	com.example.bank	pl	Udany zakup	Za usługę BLIKIEM rozliczono 3,29 EUR.	BLIK	3.29	EUR	~	blik_non_pln
+pl-030	com.example.wallet	pl	Zakup BLIK za 36,71 zł zakończony	~	BLIK	36.71	PLN	~	title_only_blik
+pl-031	com.example.bank	pl	~	Za zakupy online zapłacono 31,49 PLN.	ONLINE_PAYMENT	31.49	PLN	~	online_purchase
+pl-032	com.example.checkout	pl	~	Bramka płatnicza rozliczyła zakup przez internet: 57,27 PLN.	ONLINE_PAYMENT	57.27	PLN	~	online_gateway
+pl-033	com.example.checkout	pl	Płatność internetowa	Kwota: 64,61 PLN\nOdbiorca: Sklep Pefik	ONLINE_PAYMENT	64.61	PLN	Sklep Pefik	online_recipient
+pl-034	com.example.bank	pl	~	Za koszyk w e-sklepie pobraliśmy 42,83 PLN w ramach płatności online.	ONLINE_PAYMENT	42.83	PLN	~	online_basket_debit
+pl-035	com.example.checkout	pl	~	Sprzedawca otrzymał Twoją wpłatę online za towar: EUR 23,41.	ONLINE_PAYMENT	23.41	EUR	~	online_received
+pl-036	com.example.bank	pl	~	Rozliczyliśmy płatność za zakupy w internecie. Kwota 89,31 PLN; saldo 912,48 PLN.	ONLINE_PAYMENT	89.31	PLN	~	online_balance
+pl-037	com.example.checkout	pl	~	Zamówienie opłacone na stronie sprzedawcy; z rachunku pobrano 53,79 PLN.	ONLINE_PAYMENT	53.79	PLN	~	online_site_checkout
+pl-038	com.example.checkout	pl	Zaksięgowano płatność online $4.89	~	ONLINE_PAYMENT	4.89	USD	~	title_only_online
+pl-039	com.example.bank	pl	~	W sieci opłacono zamówioną usługę. Wydano 12,67 PLN na rzecz Studia Fufik.	ONLINE_PAYMENT	12.67	PLN	Studia Fufik	online_beneficiary
+pl-040	com.example.checkout	pl	~	Sfinalizowano płatność internetową na 66,37 PLN - Sklep Dofik	ONLINE_PAYMENT	66.37	PLN	Sklep Dofik	online_suffix
+pl-041	com.example.wallet	pl	~	Telefonem zapłacono 22,69 zł za zakupy.	MOBILE_PAYMENT	22.69	PLN	~	phone_payment
+pl-042	com.example.wallet	pl	~	Zapłaciłeś zegarkiem w punkcie Wafik. Kwota to 18,47 PLN.	MOBILE_PAYMENT	18.47	PLN	punkt Wafik	watch_location
+pl-043	com.example.bank	pl	Płatność mobilna	PLN 34,91\nFinalny status: rozliczona	MOBILE_PAYMENT	34.91	PLN	~	mobile_title_status
+pl-044	com.example.wallet	pl	~	Z portfela w telefonie pobrano 11,83 PLN za towar.	MOBILE_PAYMENT	11.83	PLN	~	phone_wallet_debit
+pl-045	com.example.bank	pl	~	Przy kasie smartfonem opłacono rachunek na 45,67 PLN. Pozostałe środki: 583,21 PLN.	MOBILE_PAYMENT	45.67	PLN	~	mobile_balance
+pl-046	com.example.wallet	pl	~	Terminal potwierdził zakup zbliżeniowy telefonem; zapłacono EUR 7,93.	MOBILE_PAYMENT	7.93	EUR	~	mobile_contactless
+pl-047	com.example.wallet	pl	Zakup telefonem: 37,19 PLN	~	MOBILE_PAYMENT	37.19	PLN	~	title_only_mobile
+pl-048	com.example.bank	pl	~	Zaksięgowano płatność wykonaną zegarkiem: 23,57 PLN - Kiosk Nafik	MOBILE_PAYMENT	23.57	PLN	Kiosk Nafik	watch_suffix
+pl-049	com.example.wallet	pl	~	Zakupy za 29,73 PLN opłacone portfelem mobilnym. Akceptant: Stoisko Vefik.	MOBILE_PAYMENT	29.73	PLN	Stoisko Vefik	wallet_acceptor
+pl-050	com.example.bank	pl	~	Wydano 9,97 PLN w transakcji zbliżeniowej wykonanej smartfonem.	MOBILE_PAYMENT	9.97	PLN	~	smartphone_spend
+pl-051	com.example.billing	pl	~	Pobrano 25,49 PLN za odnowienie abonamentu.	RECURRING_PAYMENT	25.49	PLN	~	subscription_renewal
+pl-052	com.example.bank	pl	Opłata cykliczna	Zaksięgowano PLN 49,83. Odbiorca: Studio Gifrik.	RECURRING_PAYMENT	49.83	PLN	Studio Gifrik	recurring_recipient
+pl-053	com.example.billing	pl	~	Subskrypcja została automatycznie przedłużona; pobrana kwota to EUR 6,99.	RECURRING_PAYMENT	6.99	EUR	~	auto_renewal_debit
+pl-054	com.example.billing	pl	~	Opłacono kolejny miesiąc prenumeraty. Koszt rozliczonego odnowienia: 15,47 PLN.	RECURRING_PAYMENT	15.47	PLN	~	periodic_prenumeration
+pl-055	com.example.bank	pl	~	Za comiesięczny dostęp pobraliśmy 39,13 PLN. Saldo po operacji: 600,89 PLN.	RECURRING_PAYMENT	39.13	PLN	~	monthly_access_balance
+pl-056	com.example.billing	pl	~	Rozliczono płatność odnawialną za członkostwo: 67,39 PLN - Klub Zofik	RECURRING_PAYMENT	67.39	PLN	Klub Zofik	recurring_suffix
+pl-057	com.example.billing	pl	Odnowiono plan roczny i pobrano 127,89 zł	~	RECURRING_PAYMENT	127.89	PLN	~	title_only_annual_debit
+pl-058	com.example.billing	pl	~	Zapłacono $8.79 za następny okres automatycznie odnawianej usługi.	RECURRING_PAYMENT	8.79	USD	~	auto_service_period
+pl-059	com.example.bank	pl	~	Opłata za stałą subskrypcję zeszła z konta: 16,83 PLN.	RECURRING_PAYMENT	16.83	PLN	~	subscription_account_debit
+pl-060	com.example.billing	pl	Abonament przedłużony	Płatność za kolejny okres rozliczona\nKwota: GBP 3.57\nUsługodawca: Studio Lofik	RECURRING_PAYMENT	3.57	GBP	Studio Lofik	multiline_renewal_provider
+pl-061	com.example.bank	pl	~	Płatność zrealizowana: 24,19 PLN.	PAYMENT	24.19	PLN	~	generic_completed
+pl-062	com.example.checkout	pl	~	Za zakup pobrano 86,47 zł. Sprzedawca: Bazar Nefik.	PAYMENT	86.47	PLN	Bazar Nefik	purchase_merchant_field
+pl-063	com.example.bank	pl	~	Z rachunku zeszło PLN 28,79 za dostawę zamówienia.	PAYMENT	28.79	PLN	~	generic_delivery_debit
+pl-064	com.example.checkout	pl	~	Kwotę 5,29 € przyjęto jako zapłatę za bilet.	PAYMENT	5.29	EUR	~	generic_amount_lead
+pl-065	com.example.bank	pl	~	Zapłata przyjęta, obciążenie 74,63 PLN. Saldo: 407,51 PLN.	PAYMENT	74.63	PLN	~	generic_balance
+pl-066	com.example.checkout	pl	~	Wydano 13,87 PLN na zakupy w Hali Tofik.	PAYMENT	13.87	PLN	Hali Tofik	generic_location
+pl-067	com.example.checkout	pl	~	Należność za zamówienie uregulowana: 47,97 PLN. Naliczony cashback: 2,19 PLN.	PAYMENT	47.97	PLN	~	generic_cashback
+pl-068	com.example.bank	pl	Potwierdzenie rozliczenia	Towar opłacony\nKwota pobrana: 2 345,67 PLN	PAYMENT	2345.67	PLN	~	narrow_nbsp_grouping
+pl-069	com.example.checkout	pl	~	Za zamówiony towar sprzedawca otrzymał $1,234.56.	PAYMENT	1234.56	USD	~	us_grouping
+pl-070	com.example.bank	pl	~	Rozliczyliśmy zapłatę za usługę na 32,67 PLN - Punkt Rafik	PAYMENT	32.67	PLN	Punkt Rafik	generic_suffix
+pl-071	com.example.checkout	pl	Zapłacono 92,41 PLN za zamówienie	~	PAYMENT	92.41	PLN	~	title_only_generic
+pl-072	com.example.checkout	pl	~	Przyjęto zapłatę za naprawę. Odbiorca zapłaty: Serwis Jufik; pobrano 61,37 PLN.	PAYMENT	61.37	PLN	Serwis Jufik	generic_recipient
+pl-073	com.example.bank	pl	~	Zakup rozliczony na CHF 18.37. Dziękujemy za skorzystanie z usługi.	PAYMENT	18.37	CHF	~	generic_nonmerchant_footer
+pl-074	com.example.checkout	pl	~	Opłaciliśmy Twoje zlecenie usługi kwotą 73,69 PLN. Numer zlecenia: 284.	PAYMENT	73.69	PLN	~	order_number_not_amount
+pl-075	com.example.bank	pl	~	W historii jest już zapłata za towar w wysokości 50 PLN.	PAYMENT	50	PLN	~	history_spend_integer
+pl-076	com.example.checkout	pl	~	Przy zakupie pobrano ostatecznie 0,79 PLN. Dokument sprzedaży jest gotowy.	PAYMENT	0.79	PLN	~	subunit_spend
+pl-077	com.example.bank	pl	~	Wydano GBP 27.93 na opłacenie rezerwacji; należność została rozliczona.	PAYMENT	27.93	GBP	~	settled_reservation
+pl-078	com.example.checkout	pl	~	Nabyty towar został opłacony. Kwota transakcji: 44,73 PLN. Odeślemy potwierdzenie.	PAYMENT	44.73	PLN	~	completed_future_receipt
+pl-079	com.example.checkout	pl	Paragon za usługę	Zapłacono 59,87 PLN\nPunkt sprzedaży: Warsztat Gofik	PAYMENT	59.87	PLN	Warsztat Gofik	receipt_point_of_sale
+pl-080	com.example.bank	pl	~	Księgowanie zakupu zakończone. Zapłata za towar: 71,53 PLN; prowizja: 1,23 PLN.	PAYMENT	71.53	PLN	~	labeled_fee
+pl-081	com.example.bank	pl	Oczekująca płatność kartą	Zakup za 17,43 zł czeka na rozliczenie.	NONE	~	~	~	pending_card
+pl-082	com.example.bank	pl	~	Autoryzowano kartę na 28,61 PLN; to jeszcze nie rozliczenie zakupu.	NONE	~	~	~	card_authorization
+pl-083	com.example.card	pl	Blokada na karcie	Sklep Fikra zablokował 55,37 PLN do czasu rozliczenia.	NONE	~	~	~	card_hold
+pl-084	com.example.card	pl	~	Preautoryzacja karty za rezerwację: EUR 88,69.	NONE	~	~	~	reservation_preauth
+pl-085	com.example.bank	pl	~	Płatność kartą na 40,13 PLN odrzucono z powodu limitu.	NONE	~	~	~	declined_card
+pl-086	com.example.card	pl	~	Cofnięto obciążenie karty za zakup na 9,47 PLN.	NONE	~	~	~	card_reversal
+pl-087	com.example.card	pl	~	Zwrot na kartę za towar: +18,29 PLN. Sprzedawca: Kram Pofik.	NONE	~	~	~	card_refund
+pl-088	com.example.bank	pl	~	Usunięto blokadę 57,17 PLN po nieudanej próbie płatności kartą.	NONE	~	~	~	hold_release
+pl-089	com.example.card	pl	~	Karta gotowa do użycia. Ustawiony limit dzienny wynosi 600 PLN.	NONE	~	~	~	card_limit_only
+pl-090	com.example.bank	pl	Płatność kartą	Spróbuj ponownie: nie pobrano 33,79 PLN.	NONE	~	~	~	card_no_debit
+pl-091	com.example.bank	pl	~	Spłata zadłużenia karty kredytowej: 215,39 PLN.	NONE	~	~	~	card_repayment
+pl-092	com.example.card	pl	~	Wypłata z bankomatu kartą zakończona, wydano 100 PLN.	NONE	~	~	~	card_atm
+pl-093	com.example.bank	pl	~	Gotówka wpłacona we wpłatomacie: 200 PLN. Saldo konta wzrosło.	NONE	~	~	~	atm_deposit
+pl-094	com.example.wallet	pl	~	Za pomocą kodu BLIK wypłacono w bankomacie 80 PLN.	NONE	~	~	~	blik_atm
+pl-095	com.example.bank	pl	~	Wysłano przelew BLIK na telefon na kwotę 46,81 PLN.	NONE	~	~	~	blik_phone_transfer
+pl-096	com.example.wallet	pl	~	Masz nowy przelew przychodzący BLIK: 29,17 PLN.	NONE	~	~	~	blik_incoming
+pl-097	com.example.bank	pl	~	Kupujący prosi o zatwierdzenie płatności BLIK na 25,89 PLN.	NONE	~	~	~	blik_approval_request
+pl-098	com.example.wallet	pl	~	Kod BLIK wygasł, zanim pobrano 17,97 PLN za zakup.	NONE	~	~	~	blik_expired
+pl-099	com.example.bank	pl	~	Wygenerowano kod BLIK. Kwota podana przez sklep: 76,23 PLN.	NONE	~	~	~	blik_code_generated
+pl-100	com.example.wallet	pl	~	Płatność BLIK anulowana przez użytkownika. Kwota: 11,37 PLN.	NONE	~	~	~	blik_cancelled
+pl-101	com.example.checkout	pl	~	Kliknij, aby opłacić w internecie zamówienie za 62,79 PLN.	NONE	~	~	~	online_pay_link
+pl-102	com.example.checkout	pl	~	Płatność online rozpoczęta. Kwota 58,13 PLN czeka na potwierdzenie sprzedawcy.	NONE	~	~	~	online_in_progress
+pl-103	com.example.bank	pl	~	Nie udało się rozliczyć płatności internetowej na 35,23 PLN.	NONE	~	~	~	online_failure
+pl-104	com.example.checkout	pl	~	Za zwrócony towar oddaliśmy 94,37 PLN przez bramkę płatności online.	NONE	~	~	~	online_refund
+pl-105	com.example.checkout	pl	~	Twój koszyk online jest gotowy. Do zapłaty 39,47 PLN.	NONE	~	~	~	unpaid_basket
+pl-106	com.example.wallet	pl	~	Zbliż telefon do terminala, aby zapłacić 42,29 PLN.	NONE	~	~	~	mobile_payment_instruction
+pl-107	com.example.wallet	pl	~	Zegarek odłączono przed ukończeniem płatności na 12,83 PLN.	NONE	~	~	~	watch_interrupted
+pl-108	com.example.wallet	pl	~	Portfel mobilny skonfigurowany; dostępne środki to 390,51 PLN.	NONE	~	~	~	wallet_setup_balance
+pl-109	com.example.wallet	pl	~	Wysłano do portfela w telefonie prośbę o autoryzację zakupu za 23,79 PLN.	NONE	~	~	~	mobile_authorization_request
+pl-110	com.example.wallet	pl	~	Płatność telefonem na 48,63 PLN zostanie ponowiona po odzyskaniu połączenia.	NONE	~	~	~	mobile_retry_scheduled
+pl-111	com.example.billing	pl	~	Odnowimy abonament jutro i pobierzemy 25,49 PLN.	NONE	~	~	~	future_renewal
+pl-112	com.example.billing	pl	Koniec okresu próbnego	Następna opłata za subskrypcję: 36,57 PLN.	NONE	~	~	~	upcoming_trial_charge
+pl-113	com.example.billing	pl	~	Odnowienie subskrypcji nie powiodło się. Nie pobraliśmy EUR 6,99.	NONE	~	~	~	renewal_failed
+pl-114	com.example.billing	pl	~	Plan przedłużono promocyjnie bez obciążenia. Zwykła cena to 49,83 PLN.	NONE	~	~	~	free_extension_list_price
+pl-115	com.example.billing	pl	~	Miesięczna opłata za członkostwo wzrośnie do 51,27 PLN.	NONE	~	~	~	recurring_price_change
+pl-116	com.example.billing	pl	~	Anulowano prenumeratę; nie będzie kolejnego pobrania 15,47 PLN.	NONE	~	~	~	recurring_cancelled
+pl-117	com.example.billing	pl	~	Zwróciliśmy opłatę za odnowienie planu: GBP 3.57.	NONE	~	~	~	renewal_refund
+pl-118	com.example.bank	pl	~	Zlecenie stałe wykonane: 135,61 PLN przelano na konto oszczędnościowe.	NONE	~	~	~	standing_transfer_not_purchase
+pl-119	com.example.bank	pl	~	Przelew wyszedł z rachunku: 76,67 PLN do Punktu Rafik.	NONE	~	~	~	outgoing_transfer
+pl-120	com.example.bank	pl	~	Przenieśliśmy 340,23 PLN pomiędzy Twoimi rachunkami.	NONE	~	~	~	internal_transfer
+pl-121	com.example.bank	pl	~	Dyspozycja przelewu 54,89 PLN została zapisana, ale nie jest wykonana.	NONE	~	~	~	queued_transfer
+pl-122	com.example.bank	pl	~	Na rachunek wpłynęło 760,47 PLN z rozliczenia wynagrodzenia.	NONE	~	~	~	income_credit
+pl-123	com.example.bank	pl	~	Przewalutowano własne środki: z salda ubyło 219,87 PLN, a saldo walutowe wzrosło o 50 EUR.	NONE	~	~	~	foreign_exchange
+pl-124	com.example.bank	pl	~	Wypłata gotówki z terminala: 70 PLN. Nie dotyczy zakupu towaru.	NONE	~	~	~	cash_only
+pl-125	com.example.bank	pl	~	Dopisaliśmy cashback za wcześniejsze zakupy: 3,47 PLN.	NONE	~	~	~	cashback_only
+pl-126	com.example.bank	pl	~	Po zakupie dostępne saldo wynosi 357,29 PLN. Kwoty zakupu nie podano.	NONE	~	~	~	balance_without_charge
+pl-127	com.example.bank	pl	~	Płatność kartą rozliczona; naliczone punkty mają wartość 4,37 PLN.	NONE	~	~	~	reward_value_only
+pl-128	com.example.card	pl	~	Zakup kartą: 18,47 PLN / 22,89 PLN.	NONE	~	~	~	competing_card_amounts
+pl-129	com.example.wallet	pl	~	Zapłacono BLIKIEM — 32,79 PLN albo 37,59 PLN.	NONE	~	~	~	competing_blik_amounts
+pl-130	com.example.checkout	pl	Zakup online rozliczony	Kwoty z powiadomienia: EUR 7,43 i PLN 34,29.	NONE	~	~	~	competing_currency_amounts
+pl-131	com.example.wallet	pl	~	Zapłata telefonem zakończona. 13,69 PLN\n15,39 PLN	NONE	~	~	~	competing_multiline_amounts
+pl-132	com.example.billing	pl	Pobrano opłatę abonamentową	24,89 PLN | 49,79 PLN	NONE	~	~	~	competing_recurring_amounts
+pl-133	com.example.checkout	pl	Zapłacono 52,19 PLN	Rozliczono zapłatę za to samo zamówienie na 57,41 PLN.	NONE	~	~	~	conflicting_title_body
+pl-134	com.example.bank	pl	~	Zapłacono kartą 17,49 w sklepie.	NONE	~	~	~	missing_card_currency
+pl-135	com.example.checkout	pl	~	Zakup opłacony: 26,37 koron.	NONE	~	~	~	ambiguous_currency_name
+pl-136	com.example.wallet	pl	~	Zapłacono zegarkiem ¥745 za przekąskę.	NONE	~	~	~	ambiguous_yen_yuan_symbol
+pl-137	com.example.billing	pl	~	Abonament opłacony w PLN. Kwota pojawi się na potwierdzeniu.	NONE	~	~	~	missing_amount
+pl-138	com.example.checkout	pl	~	Zakup rozliczono na 12,,49 PLN.	NONE	~	~	~	malformed_amount
+pl-139	com.example.bank	pl	Nowe powiadomienie	48,97 PLN — Punkt Zefik	NONE	~	~	~	bare_amount_and_name
+pl-140	com.example.checkout	pl	~	Zamówienie przyjęte do realizacji. Wartość koszyka: 63,71 PLN.	NONE	~	~	~	order_not_payment
+pl-141	com.example.store	pl	~	Kup teraz zestaw za 19,43 PLN, a drugi dostaniesz gratis.	NONE	~	~	~	retail_offer
+pl-142	com.example.store	pl	~	Tylko dziś: zapłać kartą 79,69 PLN zamiast ceny regularnej.	NONE	~	~	~	card_promo_imperative
+pl-143	com.example.store	pl	~	Przy płatności BLIK zakupy od 90 PLN premiujemy kuponem.	NONE	~	~	~	blik_promo_threshold
+pl-144	com.example.billing	pl	~	Wypróbuj plan odnawialny za 17,39 PLN miesięcznie.	NONE	~	~	~	subscription_ad
+pl-145	com.example.store	pl	~	Nagroda 5,79 PLN do zdobycia za następną płatność telefonem.	NONE	~	~	~	mobile_reward_ad
+pl-146	com.example.chat	pl	Wiadomość prywatna	Hej, zapłaciłam kartą 21,47 zł za nasze bilety, oddasz mi później?	NONE	~	~	~	private_card_conversation
+pl-147	com.example.chat	pl	~	Dzięki, że opłaciłeś zakupy BLIKIEM, te 36,29 PLN policzymy wieczorem.	NONE	~	~	~	private_blik_conversation
+pl-148	com.example.chat	pl	~	Wiesz co, przedłużyłam abonament za 18,87 PLN, też chcesz dostęp?	NONE	~	~	~	private_subscription_conversation
+pl-149	com.example.chat	pl	~	Może zapłacisz telefonem te 43,19 PLN? Mój zegarek padł.	NONE	~	~	~	private_mobile_question
+pl-150	com.example.chat	pl	~	Mówiłem ci, że zakupy w sieci kosztowały mnie 65,29 PLN, pamiętasz?	NONE	~	~	~	private_online_recollection
+pl-151	com.example.card	pl	~	Czy rozpoznajesz próbę płatności kartą na 87,19 PLN? Odpowiedz w aplikacji.	NONE	~	~	~	card_fraud_challenge
+pl-152	com.example.bank	pl	~	Potwierdzenie złożenia reklamacji. Zgłoszona płatność: 54,37 PLN.	NONE	~	~	~	dispute_not_payment
+pl-153	com.example.checkout	pl	~	Skorygowano fakturę za usługę. Z faktury ubyło 14,63 PLN.	NONE	~	~	~	invoice_adjustment
+pl-154	com.example.store	pl	~	Przesyłka wydana kurierowi; pobranie przy doręczeniu: 43,97 PLN.	NONE	~	~	~	cash_on_delivery_due
+pl-155	com.example.checkout	pl	~	Rozliczono zamówienie z kuponem pokrywającym całą cenę; zapłacono 0,00 PLN.	NONE	~	~	~	zero_amount
+pl-156	com.example.checkout	pl	~	Szacunkowy koszt zamówionej naprawy to 217,39 PLN. Rozliczenie po odbiorze.	NONE	~	~	~	estimate_only
+pl-157	com.example.bank	pl	~	Budżet na zakupy przekroczony o 22,17 PLN w tym miesiącu.	NONE	~	~	~	budget_not_transaction
+pl-158	com.example.bank	pl	~	Suma wszystkich płatności kartą w tym tygodniu: 391,47 PLN.	NONE	~	~	~	aggregate_not_transaction
+pl-159	com.example.checkout	pl	~	Za zakup za 55,91 PLN wydano bon zwrotny zamiast przelewu środków.	NONE	~	~	~	store_credit_refund
+pl-160	com.example.card	pl	~	To przykładowy komunikat w samouczku: „Zapłacono kartą 21,97 PLN”. Nie wykonano transakcji.	NONE	~	~	~	tutorial_not_transaction

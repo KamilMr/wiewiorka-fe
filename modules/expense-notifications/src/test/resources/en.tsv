@@ -1,0 +1,160 @@
+en001	com.example.bank	en	Card purchase	You paid USD 12.47 at Pebble Kite Books.	CARD_PAYMENT	12.47	USD	Pebble Kite Books	card_purchase_at_merchant
+en002	com.example.card	en	~	Your card was charged 8.29 EUR by Paper Acorn Cafe.	CARD_PAYMENT	8.29	EUR	Paper Acorn Cafe	card_charge_by_merchant
+en003	com.example.bank	en	Debit card alert	−£4.63 at Tin Fern Bakery	CARD_PAYMENT	4.63	GBP	Tin Fern Bakery	unicode_minus_card_debit
+en004	com.example.card	en	Credit card activity	-19.72 PLN • Wool Comet Crafts	CARD_PAYMENT	19.72	PLN	Wool Comet Crafts	signed_card_simple_suffix
+en005	com.example.bank	en	Card payment successful	CHF 42.31\nMerchant: Glass Wren Studio	CARD_PAYMENT	42.31	CHF	Glass Wren Studio	card_multiline_merchant_field
+en006	com.example.ledger	en	Purchase posted	We posted a 13.86 CAD purchase made with your card.	CARD_PAYMENT	13.86	CAD	~	posted_card_no_merchant
+en007	com.example.card	en	Receipt	You tapped your debit card for $3.79 at Copper Moth Tea.	CARD_PAYMENT	3.79	USD	Copper Moth Tea	contactless_bare_dollar
+en008	com.example.bank	en	~	A purchase of AUD 27.54 went through on your card ending 7109.	CARD_PAYMENT	27.54	AUD	~	card_last_four_not_amount
+en009	com.example.card	en	Card spend	The charge from Felt Spruce Shop, EUR 16.83, has cleared on your card.	CARD_PAYMENT	16.83	EUR	Felt Spruce Shop	card_merchant_before_amount
+en010	com.example.bank	en	Debit card purchase	You spent 6.24 GBP. Available balance: 203.81 GBP.	CARD_PAYMENT	6.24	GBP	~	card_balance_after_purchase
+en011	com.example.card	en	Card activity	Available balance: $362.78. Your card paid $15.96 at Linen Sable Deli.	CARD_PAYMENT	15.96	USD	Linen Sable Deli	card_balance_before_purchase
+en012	com.example.bank	en	Cashback earned: 0.53 EUR	Your card purchase of 26.49 EUR at Moss Flute Games is complete.	CARD_PAYMENT	26.49	EUR	Moss Flute Games	cashback_in_title_incidental
+en013	com.example.card	en	Card checkout complete	Settled total: €31.67 — Amber Tern Supply	CARD_PAYMENT	31.67	EUR	Amber Tern Supply	card_em_dash_suffix
+en014	com.example.bank	en	Physical card	You inserted your card and paid 9.41 NZD for your purchase.	CARD_PAYMENT	9.41	NZD	~	chip_card_purchase
+en015	com.example.card	en	Card purchase: 7.18 USD	~	CARD_PAYMENT	7.18	USD	~	title_only_card_purchase
+en016	com.example.bank	en	Transaction receipt	Tender: debit card\nPurchase total: SEK 63.27	CARD_PAYMENT	63.27	SEK	~	card_receipt_labeled_tender
+en017	com.example.card	en	Card charge posted	Total charged: EUR 1,234.56.	CARD_PAYMENT	1234.56	EUR	~	comma_grouped_dot_decimal
+en018	com.example.bank	en	~	Your card purchase at Velvet Owl Goods just settled for 1.234,57 EUR.	CARD_PAYMENT	1234.57	EUR	Velvet Owl Goods	dot_grouped_comma_decimal
+en019	com.example.card	en	New card purchase	We debited PLN 21,38 for a purchase on your card.	CARD_PAYMENT	21.38	PLN	~	decimal_comma_prefix_code
+en020	com.example.bank	en	Card transaction	Charged to your credit card: $1,056.43.	CARD_PAYMENT	1056.43	USD	~	grouped_bare_dollar
+en021	com.example.card	en	~	You swiped your card at Parchment Fox Market; 18.37 CAD was paid.	CARD_PAYMENT	18.37	CAD	Parchment Fox Market	swipe_with_location
+en022	com.example.bank	en	Card purchase complete	Receipt 4816\nAmount paid: 72.19 NOK\nCard: •• 2048	CARD_PAYMENT	72.19	NOK	~	receipt_and_card_numbers_ignored
+en023	com.example.card	en	Completed authorization	The card charge has settled: 33.48 USD.	CARD_PAYMENT	33.48	USD	~	authorization_title_with_explicit_settlement
+en024	com.example.bank	en	~	Payment card debit recorded (EUR 28.64) for your purchase.	CARD_PAYMENT	28.64	EUR	~	parenthesized_card_amount
+en025	com.example.blik	en	BLIK purchase complete	Paid 54.23 PLN at Ivory Finch Gifts.	BLIK	54.23	PLN	Ivory Finch Gifts	blik_purchase_at_location
+en026	com.example.bank	en	~	You checked out using BLIK for PLN 11.76.	BLIK	11.76	PLN	~	checkout_using_blik
+en027	com.example.blik	en	Payment receipt	BLIK was used to pay 24,57 PLN to Thread Heron Shop.	BLIK	24.57	PLN	Thread Heron Shop	blik_explicit_recipient
+en028	com.example.bank	en	BLIK payment: PLN 36.82	~	BLIK	36.82	PLN	~	bare_blik_payment_in_title
+en029	com.example.blik	en	Order paid	Method: BLIK\nAmount: PLN 67.14\nMerchant: Chalk Lark Hobby	BLIK	67.14	PLN	Chalk Lark Hobby	blik_structured_receipt
+en030	com.example.bank	en	BLIK payment recorded	Balance after payment: PLN 490.81. Purchase amount: PLN 32.92.	BLIK	32.92	PLN	~	blik_balance_before_labeled_amount
+en031	com.example.blik	en	~	Order 7821 is paid in full. You spent PLN 46.38 via BLIK.	BLIK	46.38	PLN	~	blik_order_reference
+en032	com.example.bank	en	BLIK checkout approved	Your purchase went through for 14.28 PLN. Cashback credited: PLN 0.71.	BLIK	14.28	PLN	~	blik_completed_with_cashback
+en033	com.example.blik	en	~	Using BLIK, you bought a notebook at Clover Jackdaw Paper for 17.87 PLN.	BLIK	17.87	PLN	Clover Jackdaw Paper	blik_amount_after_location
+en034	com.example.bank	en	Checkout settled	The 61.53 PLN BLIK payment has been booked.	BLIK	61.53	PLN	~	blik_amount_before_method
+en035	com.example.shop	en	Online order paid	You paid EUR 38.12 online to Birch Quill Prints.	ONLINE_PAYMENT	38.12	EUR	Birch Quill Prints	online_purchase_recipient
+en036	com.example.bank	en	Online payment completed	17.64 USD — Poppy Rook Store	ONLINE_PAYMENT	17.64	USD	Poppy Rook Store	online_payment_simple_suffix
+en037	com.example.pay	en	~	The web checkout at Opal Antler Goods collected £29.33 for your order.	ONLINE_PAYMENT	29.33	GBP	Opal Antler Goods	web_checkout_collected
+en038	com.example.shop	en	Receipt for online purchase	Paid total: CAD 45.62\nOrder number: 8874	ONLINE_PAYMENT	45.62	CAD	~	online_receipt_order_reference
+en039	com.example.bank	en	~	Your internet purchase for 55.91 CHF has been processed and paid.	ONLINE_PAYMENT	55.91	CHF	~	internet_purchase_paid
+en040	com.example.pay	en	Digital checkout receipt	We received $22.68 for your online order.	ONLINE_PAYMENT	22.68	USD	~	customer_receipt_online_no_merchant
+en041	com.example.bank	en	Online payment posted	AUD 12.93 was debited for your web order. New balance: AUD 181.34.	ONLINE_PAYMENT	12.93	AUD	~	online_purchase_with_balance
+en042	com.example.shop	en	Your order is paid	Online checkout\nMerchant: Fable Violet Art\nTotal collected: EUR 84.39	ONLINE_PAYMENT	84.39	EUR	Fable Violet Art	online_structured_checkout
+en043	com.example.pay	en	~	For your purchase from Willow Llama Toys, you paid 48.51 USD through online checkout.	ONLINE_PAYMENT	48.51	USD	Willow Llama Toys	online_fronted_merchant
+en044	com.example.bank	en	Online purchase: €64.17	~	ONLINE_PAYMENT	64.17	EUR	~	title_only_online_purchase
+en045	com.example.wallet	en	Mobile payment completed	You paid $5.86 at Maple Otter Snacks with your phone.	MOBILE_PAYMENT	5.86	USD	Maple Otter Snacks	phone_purchase_at_merchant
+en046	com.example.bank	en	~	Your mobile wallet paid EUR 18.41 to Hazel Loon Gallery.	MOBILE_PAYMENT	18.41	EUR	Hazel Loon Gallery	wallet_paid_recipient
+en047	com.example.wallet	en	Phone tap receipt	A tap of your phone paid £7.29 for the purchase.	MOBILE_PAYMENT	7.29	GBP	~	phone_tap_no_merchant
+en048	com.example.pay	en	Paid via mobile wallet	CAD 23.61 • Slate Robin Market	MOBILE_PAYMENT	23.61	CAD	Slate Robin Market	mobile_wallet_bullet_suffix
+en049	com.example.wallet	en	~	You used your watch to make a mobile payment of AUD 9.72.	MOBILE_PAYMENT	9.72	AUD	~	wearable_mobile_payment
+en050	com.example.bank	en	Mobile purchase settled	Wallet balance: 242.19 PLN\nPurchase: 15.43 PLN	MOBILE_PAYMENT	15.43	PLN	~	mobile_wallet_balance_incidental
+en051	com.example.wallet	en	Mobile purchase successful	Merchant: Lilac Starling Foods\nAmount paid: NZD 10.36	MOBILE_PAYMENT	10.36	NZD	Lilac Starling Foods	mobile_structured_receipt
+en052	com.example.pay	en	~	The mobile payment for your purchase, 47.83 CHF, has cleared.	MOBILE_PAYMENT	47.83	CHF	~	mobile_parenthetical_clause
+en053	com.example.wallet	en	Paid with your phone: 2.71 EUR	~	MOBILE_PAYMENT	2.71	EUR	~	title_only_phone_payment
+en054	com.example.bank	en	Wallet receipt	You scanned to pay at Marzipan Gull Books. Mobile payment of GBP 13.44 successful.	MOBILE_PAYMENT	13.44	GBP	Marzipan Gull Books	mobile_scan_checkout
+en055	com.example.billing	en	Subscription renewed	You were charged USD 6.49 by Thimble Rabbit Audio for another month.	RECURRING_PAYMENT	6.49	USD	Thimble Rabbit Audio	subscription_renewal_charge
+en056	com.example.bank	en	~	Your recurring payment of EUR 27.19 has been debited.	RECURRING_PAYMENT	27.19	EUR	~	recurring_debit_no_merchant
+en057	com.example.billing	en	Autopay receipt	We collected £34.78 from you for your regular membership dues.	RECURRING_PAYMENT	34.78	GBP	~	autopay_membership_dues
+en058	com.example.pay	en	Monthly payment successful	Paid to: Cotton Puffin Music\nAmount: CAD 12.98	RECURRING_PAYMENT	12.98	CAD	Cotton Puffin Music	monthly_payment_recipient_field
+en059	com.example.billing	en	~	For your annual plan renewal, Pumice Panda Sketch billed and collected 73.49 AUD.	RECURRING_PAYMENT	73.49	AUD	Pumice Panda Sketch	annual_renewal_named_biller
+en060	com.example.bank	en	Recurring purchase posted	PLN 20.48 — Button Weasel Club	RECURRING_PAYMENT	20.48	PLN	Button Weasel Club	recurring_purchase_dash_suffix
+en061	com.example.billing	en	Subscription payment made	Balance remaining: CHF 108.52. Second monthly installment paid: CHF 26.37.	RECURRING_PAYMENT	26.37	CHF	~	recurring_installment_with_balance
+en062	com.example.pay	en	~	The EUR 43.26 charge for your regular subscription has cleared.	RECURRING_PAYMENT	43.26	EUR	~	recurring_charge_cleared
+en063	com.example.billing	en	Subscription renewed for $11.74	~	RECURRING_PAYMENT	11.74	USD	~	title_only_subscription_renewal
+en064	com.example.bank	en	Scheduled subscription payment settled	7.53 GBP was paid to Pebble Swift Radio as scheduled.	RECURRING_PAYMENT	7.53	GBP	Pebble Swift Radio	scheduled_recurrence_already_settled
+en065	com.example.pay	en	Payment received	We received EUR 9.82 from you for your purchase.	PAYMENT	9.82	EUR	~	purchase_receipt_incoming_voice
+en066	com.example.shop	en	Order paid in full	Payment: $28.36\nPaid to: Chalk Quokka Puzzles	PAYMENT	28.36	USD	Chalk Quokka Puzzles	generic_receipt_recipient_field
+en067	com.example.bank	en	~	You spent 41.87 CAD at Cinder Elk Furnishings.	PAYMENT	41.87	CAD	Cinder Elk Furnishings	generic_spend_at_location
+en068	com.example.pay	en	Purchase complete	We deducted PLN 18.29 for this purchase.	PAYMENT	18.29	PLN	~	purchase_deducted_no_method
+en069	com.example.shop	en	~	Your £16.57 order from Walnut Crane Kites is paid and ready for pickup.	PAYMENT	16.57	GBP	Walnut Crane Kites	paid_order_ready_for_pickup
+en070	com.example.bank	en	Payment successful	Paid total CHF 62.83. Available funds CHF 502.47.	PAYMENT	62.83	CHF	~	generic_payment_available_funds
+en071	com.example.pay	en	Payment complete	SEK 52.43 | Porcelain Seal Stationery	PAYMENT	52.43	SEK	Porcelain Seal Stationery	generic_pipe_suffix
+en072	com.example.shop	en	Receipt	You bought a sketchpad for 3.18 EUR.	PAYMENT	3.18	EUR	~	item_is_not_merchant
+en073	com.example.bank	en	Purchase amount: AUD 31.52	Your payment has cleared.	PAYMENT	31.52	AUD	~	amount_in_title_completion_in_body
+en074	com.example.pay	en	~	At Garnet Badger Ceramics you paid 24.79 NZD for your order.	PAYMENT	24.79	NZD	Garnet Badger Ceramics	fronted_purchase_location
+en075	com.example.shop	en	Paid receipt	Total paid: EUR 32.76.	PAYMENT	32.76	EUR	~	nonbreaking_currency_space
+en076	com.example.bank	en	~	Your payment of 45,27 EUR to Flax Sparrow Tailors was posted.	PAYMENT	45.27	EUR	Flax Sparrow Tailors	generic_decimal_comma
+en077	com.example.pay	en	Purchase settled	Cashback earned: USD 1.13\nAmount spent: USD 57.42	PAYMENT	57.42	USD	~	cashback_precedes_purchase
+en078	com.example.shop	en	Payment accepted: £8.74	~	PAYMENT	8.74	GBP	~	title_only_accepted_payment
+en079	com.example.bank	en	~	For your purchase, the amount we debited was DKK 99.46.	PAYMENT	99.46	DKK	~	cleft_purchase_debit
+en080	com.example.pay	en	Purchase receipt	Charged: €14.56\nSeller: Mulberry Stoat Maps	PAYMENT	14.56	EUR	Mulberry Stoat Maps	seller_field
+en081	com.example.shop	en	Payment confirmation	Two notebooks were paid for together in a single payment of USD 19.58.	PAYMENT	19.58	USD	~	item_quantity_not_candidate
+en082	com.example.bank	en	~	We have booked your purchase at Hemlock Gecko Lamps for 64.93 NOK.	PAYMENT	64.93	NOK	Hemlock Gecko Lamps	booked_purchase_at_merchant
+en083	com.example.shop	en	Order collected	Paid at pickup: GBP 13.75. Pickup code 7402.	PAYMENT	13.75	GBP	~	pickup_code_not_merchant
+en084	com.example.pay	en	Receipt: Solar Grouse Frames	Your purchase is paid. Total: 39.17 EUR.	PAYMENT	39.17	EUR	Solar Grouse Frames	merchant_in_receipt_title
+en085	com.example.bank	en	Transfer complete	You sent 12.47 USD to Pencil Ibis.	NONE	~	~	~	outgoing_person_transfer
+en086	com.example.bank	en	~	A bank transfer of EUR 58.26 arrived in your account.	NONE	~	~	~	incoming_bank_transfer
+en087	com.example.blik	en	BLIK transfer sent	PLN 37.94 was sent to a phone contact.	NONE	~	~	~	blik_person_transfer
+en088	com.example.wallet	en	Mobile wallet transfer finished	You moved GBP 29.76 to your savings account.	NONE	~	~	~	own_account_transfer
+en089	com.example.bank	en	ATM cash withdrawal	Your card withdrew 82.19 CAD from the cash machine.	NONE	~	~	~	atm_card_withdrawal
+en090	com.example.blik	en	~	You collected PLN 70.34 at an ATM using BLIK.	NONE	~	~	~	blik_atm_withdrawal
+en091	com.example.bank	en	ATM deposit received	AUD 93.41 in cash was added to your account.	NONE	~	~	~	atm_cash_deposit
+en092	com.example.card	en	Card purchase pending	We have not settled the $9.87 at Ginger Vole Pantry.	NONE	~	~	~	pending_card_purchase
+en093	com.example.bank	en	~	Still processing your online payment for 16.78 EUR.	NONE	~	~	~	online_payment_processing
+en094	com.example.blik	en	Action needed\nBLIK checkout	Approve the PLN 71.38 purchase in your banking app to continue.	NONE	~	~	~	blik_approval_requested
+en095	com.example.card	en	Temporary card hold	We reserved CHF 23.52 to check your card; no payment was taken.	NONE	~	~	~	temporary_verification_hold
+en096	com.example.bank	en	Card payment authorized	A 44.69 GBP authorization was approved; capture has not happened.	NONE	~	~	~	authorized_not_captured
+en097	com.example.wallet	en	Mobile payment queued	We will try to send EUR 12.73 when your device reconnects.	NONE	~	~	~	mobile_queued_offline
+en098	com.example.billing	en	Renewal notice	Your plan will renew for $13.69 tomorrow.	NONE	~	~	~	future_renewal
+en099	com.example.pay	en	Payment request	Ragged Beetle Repairs requests 48.36 USD for your order.	NONE	~	~	~	unpaid_payment_request
+en100	com.example.card	en	~	Your attempted card purchase of PLN 25.73 was declined.	NONE	~	~	~	declined_card_attempt
+en101	com.example.pay	en	Checkout interrupted	The £14.58 online payment failed before checkout finished.	NONE	~	~	~	failed_online_checkout
+en102	com.example.blik	en	BLIK code expired	The 17.54 PLN purchase did not go through.	NONE	~	~	~	blik_code_expired
+en103	com.example.wallet	en	Unlock to pay	A phone tap requested EUR 4.93; unlock your phone to finish.	NONE	~	~	~	phone_unlock_required
+en104	com.example.card	en	Card blocked	We prevented a charge of 92.17 USD.	NONE	~	~	~	blocked_charge
+en105	com.example.bank	en	Card hold released	The preauthorization for CAD 57.28 is no longer on your account.	NONE	~	~	~	hold_release
+en106	com.example.card	en	Card payment reversed	The €19.78 debit has been undone.	NONE	~	~	~	reversed_card_payment
+en107	com.example.shop	en	Refund completed	We returned GBP 21.64 to your original payment method.	NONE	~	~	~	completed_refund
+en108	com.example.blik	en	BLIK purchase refund	PLN 6.93 has been credited back to you.	NONE	~	~	~	blik_refund_credit
+en109	com.example.billing	en	Subscription credit issued	A partial refund of AUD 3.72 was applied to your monthly plan.	NONE	~	~	~	recurring_partial_refund
+en110	com.example.card	en	Card dispute resolved	The chargeback returned 31.89 USD to your card account.	NONE	~	~	~	chargeback_credit
+en111	com.example.bank	en	Cashback posted	You earned PLN 2.68 back from earlier purchases.	NONE	~	~	~	cashback_without_new_purchase
+en112	com.example.ledger	en	Balance update	Available balance is now EUR 381.27.	NONE	~	~	~	balance_only
+en113	com.example.pay	en	Purchase completed	EUR 18.54 and EUR 24.67.	NONE	~	~	~	two_unlabeled_same_currency
+en114	com.example.card	en	Card purchase	USD 35.72 / EUR 33.96\nMerchant: Clover Grebe Crafts	NONE	~	~	~	unlabeled_dual_currency
+en115	com.example.blik	en	BLIK payment successful	PLN 9.68 • PLN 18.74 • Straw Newt Gifts	NONE	~	~	~	blik_competing_amounts
+en116	com.example.pay	en	Two purchases completed	Paid GBP 4.72 and GBP 8.16 in separate checkouts.	NONE	~	~	~	multiple_completed_purchases
+en117	com.example.wallet	en	Mobile payment recorded	CAD 6.38\nCAD 60.38	NONE	~	~	~	mobile_unlabeled_multiline_amounts
+en118	com.example.shop	en	Purchase paid	Total charged: 42.83.	NONE	~	~	~	missing_currency
+en119	com.example.card	en	~	Your card purchase for ¤19.36 is complete.	NONE	~	~	~	generic_currency_symbol
+en120	com.example.blik	en	BLIK purchase successful	You paid 51.29 at Rattan Hare Shop.	NONE	~	~	~	method_does_not_imply_currency
+en121	com.example.pay	en	Paid receipt	EUR purchase complete; see your receipt for the amount.	NONE	~	~	~	currency_without_amount
+en122	com.example.card	en	Card activity	-11.84\nAvailable balance: 291.76 USD	NONE	~	~	~	balance_currency_not_purchase_currency
+en123	com.example.shop	en	Receipt unavailable	Your purchase went through. Order reference: 6304.	NONE	~	~	~	order_number_without_amount
+en124	com.example.shop	en	Weekend offers	Get tea tins from $5.49 when you shop online.	NONE	~	~	~	advertised_starting_price
+en125	com.example.wallet	en	Pay with your phone and save	Take EUR 8.43 off your next qualifying mobile purchase.	NONE	~	~	~	mobile_payment_promotion
+en126	com.example.billing	en	Membership special	Subscribe for GBP 4.37 per month; no payment today.	NONE	~	~	~	subscription_advertisement
+en127	com.example.shop	en	Still in your basket	Your 22.56 CAD order is waiting for you to finish checkout.	NONE	~	~	~	abandoned_cart
+en128	com.example.pay	en	~	Estimated total for your quote: 116.83 CHF.	NONE	~	~	~	quote_not_payment
+en129	com.example.shop	en	Invoice ready	You owe NOK 173.48 for the order; payment is due next week.	NONE	~	~	~	unpaid_invoice
+en130	com.example.bank	en	Bill reminder	Remember to pay PLN 62.71 before the due date.	NONE	~	~	~	bill_due_reminder
+en131	com.example.chat	en	Message from Felt Finch	I paid $17.43 for the snacks. Can you bring cups?	NONE	~	~	~	private_chat_about_purchase
+en132	com.example.chat	en	Marble Yak	Did you end up paying EUR 24.91 for the puzzle?	NONE	~	~	~	private_question_about_payment
+en133	com.example.chat	en	~	Text me when you have used BLIK for the 13.76 PLN order.	NONE	~	~	~	private_prompt_with_method
+en134	com.example.chat	en	Group message	If anyone finds that lamp for £19.73, please let me know.	NONE	~	~	~	private_hypothetical_price
+en135	com.example.chat	en	Felt Koala replied	I can chip in 7.84 CAD if you are still collecting.	NONE	~	~	~	private_offer_to_chip_in
+en136	com.example.shop	en	Order canceled	Your 34.18 USD purchase was canceled before any funds were taken.	NONE	~	~	~	canceled_order_no_charge
+en137	com.example.billing	en	Autopay scheduled	We set up next month's subscription payment for EUR 23.46.	NONE	~	~	~	autopay_setup_only
+en138	com.example.billing	en	Renewal skipped	No GBP 16.84 subscription charge was made this cycle.	NONE	~	~	~	recurring_charge_negated
+en139	com.example.card	en	Verification code	Use code 5821 to confirm your 20.73 USD card payment. Do not share it.	NONE	~	~	~	card_verification_code_request
+en140	com.example.bank	en	Security check	Was this your card attempting a 49.62 EUR purchase? Reply yes or no.	NONE	~	~	~	fraud_check_for_attempt
+en141	com.example.wallet	en	Wallet topped up	You added 25.37 USD to your mobile wallet.	NONE	~	~	~	wallet_top_up_not_purchase
+en142	com.example.bank	en	Deposit confirmed	Your paycheck of 735.18 GBP has arrived.	NONE	~	~	~	incoming_payroll
+en143	com.example.ledger	en	Budget threshold reached	Your cafe budget limit is CAD 86.38.	NONE	~	~	~	budget_limit_not_purchase
+en144	com.example.bank	en	~	Your current spending limit on this card is 483.72 EUR.	NONE	~	~	~	card_limit_update
+en145	com.example.ledger	en	Weekly recap	You spent 147.83 USD across all your purchases this week.	NONE	~	~	~	aggregated_spend_not_single_purchase
+en146	com.example.bank	en	Statement ready	The amount due on your card statement is 209.56 PLN.	NONE	~	~	~	statement_due_not_purchase
+en147	com.example.shop	en	Shipping update	We dispatched the order you previously paid 34.91 EUR for.	NONE	~	~	~	shipping_update_mentions_historical_payment
+en148	com.example.wallet	en	Payment method added	Your new debit card is ready for mobile payments up to GBP 93.65.	NONE	~	~	~	method_enrollment_with_limit
+en149	com.example.blik	en	BLIK purchase abandoned	You left the 28.63 PLN checkout without paying.	NONE	~	~	~	blik_checkout_abandoned
+en150	com.example.card	en	Card purchase alert	USD 37.48 at Fig Walrus Pantry was blocked rather than charged.	NONE	~	~	~	block_overrides_purchase_title
+en151	com.example.shop	en	Order total adjusted	Your order estimate changed from EUR 21.49 to EUR 25.83 before payment.	NONE	~	~	~	unpaid_price_adjustment
+en152	com.example.pay	en	Checkout available	You can pay the CHF 18.72 total by selecting Pay now.	NONE	~	~	~	payment_call_to_action
+en153	com.example.bank	en	Currency conversion complete	You exchanged 88.79 CHF for 92.61 EUR in your account.	NONE	~	~	~	account_fx_not_purchase
+en154	com.example.bank	en	~	Your savings earned 3.19 USD in interest.	NONE	~	~	~	interest_credit
+en155	com.example.shop	en	Gift balance update	Voucher credit added: 18.76 NZD. No purchase was made.	NONE	~	~	~	voucher_credit_without_purchase
+en156	com.example.card	en	Purchase notice	Your card payment for about EUR 30 or more still needs confirmation.	NONE	~	~	~	approximate_unconfirmed_amount
+en157	com.example.shop	en	Preorder received	We saved your preorder; the 41.68 AUD payment will be taken when it ships.	NONE	~	~	~	preorder_not_charged
+en158	com.example.wallet	en	Wrong PIN	The phone payment of $15.38 was rejected at the terminal.	NONE	~	~	~	mobile_terminal_rejection
+en159	com.example.billing	en	Monthly subscription paused	There will be no recurring payment of 11.83 EUR this month.	NONE	~	~	~	paused_subscription
+en160	com.example.shop	en	Order received\nAwaiting payment	Order total: EUR 19.74\nThis receipt will be updated once you have paid.	NONE	~	~	~	order_acknowledged_unpaid
