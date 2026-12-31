@@ -102,16 +102,23 @@ export const createExpensePayload = ({
 export const createIncomePayload = ({
   form,
   id,
+  vat = 0,
 }: {
   form: AddNewForm;
   id: string;
-}): IncomePayload => ({
-  ...(id ? {id: +id} : {}),
-  date: formatDate(form.date, 'yyyy-MM-dd'),
-  price: +form.price[0],
-  source: form.category ?? '',
-  vat: 0,
-});
+  vat?: number;
+}): IncomePayload => {
+  const description = form.description.trim();
+  return {
+    ...(id ? {id: +id} : {}),
+    date: formatDate(form.date, 'yyyy-MM-dd'),
+    price: +form.price[0],
+    source: form.category ?? '',
+    // An explicit null clears the old description on PATCH.
+    ...(description || id ? {description: description || null} : {}),
+    vat,
+  };
+};
 
 export const createSplitExpensePayloads = ({
   categories,

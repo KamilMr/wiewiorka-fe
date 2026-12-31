@@ -409,7 +409,11 @@ export default function AddNew() {
           dispatch(addNewExpense(dataToSave));
         }
       } else {
-        const dataToSave = createIncomePayload({form, id: id as string});
+        const dataToSave = createIncomePayload({
+          form,
+          id: id as string,
+          vat: record && 'vat' in record ? record.vat : 0,
+        });
         if (isPasRecord && dataToSave.id != null) {
           dispatch(updateIncome({...dataToSave, id: dataToSave.id}));
         } else {
@@ -452,6 +456,7 @@ export default function AddNew() {
             <TextInput
               style={{...styles.input, marginVertical: sizes.sm}}
               label={'Opis'}
+              maxLength={type === 'income' ? 200 : undefined}
               multiline
               onChangeText={text => setForm({...form, description: text})}
               value={form.description}

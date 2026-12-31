@@ -136,14 +136,7 @@ export const updateIncome = createAsyncThunk<
   async (income, thunkAPI) => {
     const {dispatch} = thunkAPI;
 
-    dispatch(
-      updateIncomeAction({
-        ...income,
-        ownerId: '',
-        houseId: '',
-        owner: '',
-      }),
-    );
+    dispatch(updateIncomeAction(income));
 
     // Log breadcrumb for sync tracking
     log(`Income update queued for sync: ${income.id}`);

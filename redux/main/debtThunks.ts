@@ -4,6 +4,7 @@ import type {RootState} from '../store';
 import {
   addDebt as addDebtAction,
   addDebtPayment as addDebtPaymentAction,
+  removeDebt,
   removeDebtPayment as removeDebtPaymentAction,
   updateDebtPayment as updateDebtPaymentAction,
   setDebts as setDebtsAction,
@@ -55,6 +56,23 @@ export const addDebtThunk = createAsyncThunk<
   } catch (error) {
     throw error instanceof Error ? error : new Error(String(error));
   }
+});
+
+export const archiveDebtThunk = createAsyncThunk<
+  void,
+  string,
+  {state: RootState}
+>('debt/archive', async (id, {dispatch, getState}) => {
+  const response = await authenticatedFetch(
+    `debt/${id}/archive`,
+    getState().auth.token,
+    {method: 'PATCH'},
+  );
+  const result = await response.json();
+  if (!response.ok || result.err || result.d?.id !== id) {
+    throw new Error('Nie udało się zarchiwizować długu');
+  }
+  dispatch(removeDebt(id));
 });
 
 export const addDebtPaymentThunk = createAsyncThunk<
