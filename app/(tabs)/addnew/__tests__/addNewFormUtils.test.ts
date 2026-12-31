@@ -70,6 +70,23 @@ describe('add new form utilities', () => {
     ).toBe(false);
   });
 
+  it('checks the trimmed description limit after switching to income', () => {
+    const longForm = {
+      form: form({description: 'x'.repeat(201)}),
+      isSplit: false,
+      splitItems: [],
+    };
+    expect(validateAddNewForm({...longForm, type: 'expense'})).toBe(true);
+    expect(validateAddNewForm({...longForm, type: 'income'})).toBe(false);
+    expect(
+      validateAddNewForm({
+        ...longForm,
+        type: 'income',
+        form: form({description: `  ${'x'.repeat(200)}  `}),
+      }),
+    ).toBe(true);
+  });
+
   it('requires complete split rows with an exact total allocation', () => {
     const splitItems = [
       {price: '5', category: 'Food', description: ''},

@@ -23,6 +23,8 @@ export const fetchDebts = createAsyncThunk<any, void, {state: RootState}>(
       const result = await response.json();
       if (result.err) throw result.err;
 
+      // TODO: Ignore stale list responses that could restore a debt archived
+      // while this request was in flight.
       dispatch(setDebtsAction(result.d));
       return result.d;
     } catch (error) {
@@ -69,7 +71,8 @@ export const archiveDebtThunk = createAsyncThunk<
     {method: 'PATCH'},
   );
   const result = await response.json();
-  if (!response.ok || result.err || result.d?.id !== id) {
+  if (result.err) throw new Error(String(result.err));
+  if (!response.ok || result.d?.id !== id) {
     throw new Error('Nie udało się zarchiwizować długu');
   }
   dispatch(removeDebt(id));

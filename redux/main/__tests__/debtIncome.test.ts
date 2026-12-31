@@ -29,13 +29,20 @@ const setup = () => {
   return store;
 };
 
-it.each([true, false])(
-  'hides a debt only after archive succeeds (ok=%s)',
-  async ok => {
+it.each([
+  {ok: true, body: {d: {id: 'one'}}, archived: true},
+  {ok: true, body: {d: {id: 'two'}}, archived: false},
+  {ok: false, body: {d: {id: 'one'}}, archived: false},
+  {ok: false, body: {err: 'session_not_active'}, archived: false},
+  {ok: false, body: {err: 'not_auth'}, archived: false},
+  {ok: true, body: {err: 'n/a'}, archived: false},
+])(
+  'archives only on confirmation and preserves API errors (ok=$ok, body=$body)',
+  async ({ok, body, archived}) => {
     const store = setup();
     jest.mocked(authenticatedFetch).mockResolvedValueOnce({
       ok,
-      json: async () => (ok ? {d: {id: 'one'}} : {err: 'n/a'}),
+      json: async () => body,
     } as Response);
 
     const request = archiveDebtThunk('one');
@@ -51,9 +58,12 @@ it.each([true, false])(
       'test',
       {method: 'PATCH'},
     );
-    expect(archiveDebtThunk.fulfilled.match(result)).toBe(ok);
+    expect(archiveDebtThunk.fulfilled.match(result)).toBe(archived);
+    if (body.err) {
+      expect(result).toMatchObject({error: {message: body.err}});
+    }
     expect(store.getState().main.debts.map(d => d.id)).toEqual(
-      ok ? ['two'] : ['one', 'two'],
+      archived ? ['two'] : ['one', 'two'],
     );
   },
 );

@@ -46,6 +46,12 @@ export const initializeSplitItems = (
   ];
 };
 
+export const MAX_INCOME_DESCRIPTION_LENGTH = 200;
+
+export const isIncomeDescriptionTooLong = (type: string, description: string) =>
+  type === 'income' &&
+  description.trim().length > MAX_INCOME_DESCRIPTION_LENGTH;
+
 export const validateAddNewForm = ({
   form,
   isSplit,
@@ -57,6 +63,8 @@ export const validateAddNewForm = ({
   splitItems: SplitItem[];
   type: string;
 }) => {
+  if (isIncomeDescriptionTooLong(type, form.description)) return false;
+
   if (isSplit && type === 'expense') {
     const hasValidItems = splitItems.every(item => item.price && item.category);
     const totalSplitPrice = splitItems.reduce(

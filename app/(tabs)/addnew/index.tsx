@@ -11,7 +11,7 @@ import {View, StyleSheet, Alert} from 'react-native';
 import {IconButton} from 'react-native-paper';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-controller';
 
-import {ButtonWithStatus, DatePicker, TextInput} from '@/components';
+import {ButtonWithStatus, DatePicker, Text, TextInput} from '@/components';
 import {CurrencyPriceInput} from '@/components';
 import {SplitExpenseEditor} from '@/components/addnew/SplitExpenseEditor';
 import {TransactionCategoryField} from '@/components/addnew/TransactionCategoryField';
@@ -45,6 +45,8 @@ import {
   initFormState,
   initSplitItem,
   initializeSplitItems,
+  isIncomeDescriptionTooLong,
+  MAX_INCOME_DESCRIPTION_LENGTH,
   validateAddNewForm,
 } from '@/utils/addNewFormUtils';
 
@@ -324,6 +326,7 @@ export default function AddNew() {
     }
   };
 
+  const descriptionTooLong = isIncomeDescriptionTooLong(type, form.description);
   const validateForm = () =>
     validateAddNewForm({form, isSplit, splitItems, type});
 
@@ -456,11 +459,25 @@ export default function AddNew() {
             <TextInput
               style={{...styles.input, marginVertical: sizes.sm}}
               label={'Opis'}
-              maxLength={type === 'income' ? 200 : undefined}
+              maxLength={
+                type === 'income'
+                  ? Math.max(
+                      MAX_INCOME_DESCRIPTION_LENGTH,
+                      form.description.length,
+                    )
+                  : undefined
+              }
+              error={descriptionTooLong}
               multiline
               onChangeText={text => setForm({...form, description: text})}
               value={form.description}
             />
+          )}
+
+          {descriptionTooLong && (
+            <Text variant="bodySmall" style={{color: warmColors.destructive}}>
+              Skróć opis wpływu do {MAX_INCOME_DESCRIPTION_LENGTH} znaków.
+            </Text>
           )}
 
           <View style={styles.datePickerContainer}>
