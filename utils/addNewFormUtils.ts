@@ -46,6 +46,12 @@ export const initializeSplitItems = (
   ];
 };
 
+export const MAX_INCOME_DESCRIPTION_LENGTH = 200;
+
+export const isIncomeDescriptionTooLong = (type: string, description: string) =>
+  type === 'income' &&
+  description.trim().length > MAX_INCOME_DESCRIPTION_LENGTH;
+
 export const validateAddNewForm = ({
   form,
   isSplit,
@@ -57,6 +63,8 @@ export const validateAddNewForm = ({
   splitItems: SplitItem[];
   type: string;
 }) => {
+  if (isIncomeDescriptionTooLong(type, form.description)) return false;
+
   if (isSplit && type === 'expense') {
     const hasValidItems = splitItems.every(item => item.price && item.category);
     const totalSplitPrice = splitItems.reduce(
@@ -102,16 +110,23 @@ export const createExpensePayload = ({
 export const createIncomePayload = ({
   form,
   id,
+  vat = 0,
 }: {
   form: AddNewForm;
   id: string;
-}): IncomePayload => ({
-  ...(id ? {id: +id} : {}),
-  date: formatDate(form.date, 'yyyy-MM-dd'),
-  price: +form.price[0],
-  source: form.category ?? '',
-  vat: 0,
-});
+  vat?: number;
+}): IncomePayload => {
+  const description = form.description.trim();
+  return {
+    ...(id ? {id: +id} : {}),
+    date: formatDate(form.date, 'yyyy-MM-dd'),
+    price: +form.price[0],
+    source: form.category ?? '',
+    // An explicit null clears the old description on PATCH.
+    ...(description || id ? {description: description || null} : {}),
+    vat,
+  };
+};
 
 export const createSplitExpensePayloads = ({
   categories,

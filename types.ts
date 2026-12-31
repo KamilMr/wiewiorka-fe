@@ -35,7 +35,7 @@ export interface Income {
   ownerId: number;
   vat: number;
   houseId: string;
-  description: string;
+  description: string | null;
   owner: string;
 }
 

@@ -119,6 +119,7 @@ const mainSlice = createSlice({
       const incIdx = state.incomes.findIndex(inc => inc.id === income.id);
       if (incIdx !== -1) {
         state.incomes[incIdx] = {
+          ...state.incomes[incIdx],
           ...income,
           date: format(income.date, 'yyyy-MM-dd'),
         };
@@ -374,6 +375,9 @@ const mainSlice = createSlice({
     addDebt: (state, action: {payload: Debt}) => {
       state.debts.push(action.payload);
     },
+    removeDebt: (state, action: {payload: string}) => {
+      state.debts = state.debts.filter(debt => debt.id !== action.payload);
+    },
     addDebtPayment: (state, action: {payload: {debtId: string; payment: DebtPayment}}) => {
       const {debtId, payment} = action.payload;
       const debtIndex = state.debts.findIndex(d => d.id === debtId);
@@ -446,6 +450,7 @@ export const {
   deleteSubcategoryAction,
   dropMain,
   initState,
+  removeDebt,
   removeDebtPayment,
   updateDebtPayment,
   removeExpense,

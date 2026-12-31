@@ -37,6 +37,7 @@ export {
 export {fetchExchangeRate, fetchBidAskExchangeRate} from './exchangeRateThunks';
 export {
   fetchDebts,
+  archiveDebtThunk,
   addDebtThunk,
   addDebtPaymentThunk,
   deleteDebtPaymentThunk,

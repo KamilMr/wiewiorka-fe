@@ -6,7 +6,7 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
-import {useLocalSearchParams} from 'expo-router';
+import {router, useLocalSearchParams} from 'expo-router';
 import {
   Card,
   FAB,
@@ -26,6 +26,7 @@ import {useAppDispatch, useAppSelector} from '@/hooks';
 import {selectDebtById} from '@/redux/main/selectors';
 import {
   addDebtPaymentThunk,
+  archiveDebtThunk,
   deleteDebtPaymentThunk,
   updateDebtPaymentThunk,
 } from '@/redux/main/thunks';
@@ -106,6 +107,7 @@ export default function DebtDetailsScreen() {
 
   const debt = useAppSelector(selectDebtById(id));
 
+  const [archiveVisible, setArchiveVisible] = useState(false);
   const [addPaymentVisible, setAddPaymentVisible] = useState(false);
   const [editPaymentVisible, setEditPaymentVisible] = useState(false);
   const [editingPayment, setEditingPayment] = useState<DebtPayment | null>(
@@ -134,6 +136,24 @@ export default function DebtDetailsScreen() {
   }
 
   const {paidAmount, remainingAmount, isPaid} = debt;
+
+  const handleArchive = async () => {
+    setLoading(true);
+    try {
+      await dispatch(archiveDebtThunk(id)).unwrap();
+      router.dismissTo('/debt');
+    } catch {
+      dispatch(
+        setSnackbar({
+          msg: 'Nie udało się zarchiwizować długu. Spróbuj ponownie.',
+          type: 'error',
+        }),
+      );
+    } finally {
+      setArchiveVisible(false);
+      setLoading(false);
+    }
+  };
 
   const handleAddPayment = async () => {
     const amountInGrosze = parseZlotyToGrosze(newPayment.amount);
@@ -266,6 +286,16 @@ export default function DebtDetailsScreen() {
                 </Text>
               </View>
             </Card.Content>
+            <Card.Actions>
+              <Button
+                icon="archive-outline"
+                mode="text"
+                disabled={loading}
+                onPress={() => setArchiveVisible(true)}
+              >
+                Archiwizuj dług
+              </Button>
+            </Card.Actions>
           </Card>
 
           <Text style={styles.sectionTitle}>Historia wpłat</Text>
@@ -319,6 +349,35 @@ export default function DebtDetailsScreen() {
         />
 
         <Portal>
+          <Dialog
+            visible={archiveVisible}
+            dismissable={!loading}
+            onDismiss={() => setArchiveVisible(false)}
+            style={styles.dialog}
+          >
+            <Dialog.Title>Zarchiwizować dług?</Dialog.Title>
+            <Dialog.Content>
+              <Text>
+                Dług ({debt.personName}) zniknie z listy. Dług i historia wpłat
+                pozostaną zapisane, ale nie będzie można ich edytować.
+              </Text>
+            </Dialog.Content>
+            <Dialog.Actions>
+              <Button
+                disabled={loading}
+                onPress={() => setArchiveVisible(false)}
+              >
+                Anuluj
+              </Button>
+              <Button
+                loading={loading}
+                disabled={loading}
+                onPress={handleArchive}
+              >
+                Archiwizuj
+              </Button>
+            </Dialog.Actions>
+          </Dialog>
           <PaymentDialog
             visible={addPaymentVisible}
             onDismiss={handleCancelPayment}

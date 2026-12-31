@@ -70,6 +70,23 @@ describe('add new form utilities', () => {
     ).toBe(false);
   });
 
+  it('checks the trimmed description limit after switching to income', () => {
+    const longForm = {
+      form: form({description: 'x'.repeat(201)}),
+      isSplit: false,
+      splitItems: [],
+    };
+    expect(validateAddNewForm({...longForm, type: 'expense'})).toBe(true);
+    expect(validateAddNewForm({...longForm, type: 'income'})).toBe(false);
+    expect(
+      validateAddNewForm({
+        ...longForm,
+        type: 'income',
+        form: form({description: `  ${'x'.repeat(200)}  `}),
+      }),
+    ).toBe(true);
+  });
+
   it('requires complete split rows with an exact total allocation', () => {
     const splitItems = [
       {price: '5', category: 'Food', description: ''},
@@ -166,13 +183,22 @@ describe('add new form utilities', () => {
     expect(
       createIncomePayload({form: form({category: 'Freelance'}), id: ''}),
     ).toEqual({date: '2024-05-06', price: 12, source: 'Freelance', vat: 0});
-    expect(createIncomePayload({form: form(), id: '9'})).toEqual({
+    expect(createIncomePayload({form: form(), id: '9', vat: 23})).toEqual({
       id: 9,
       date: '2024-05-06',
       price: 12,
       source: 'Food',
-      vat: 0,
+      description: null,
+      vat: 23,
     });
+  });
+
+  it.each(['', '9'])('sends trimmed income descriptions for id "%s"', id => {
+    const payload = createIncomePayload({
+      form: form({description: '  Zwrot za podróż  '}),
+      id,
+    });
+    expect(payload.description).toBe('Zwrot za podróż');
   });
 
   it('creates one split expense payload per row with optional descriptions and category IDs', () => {

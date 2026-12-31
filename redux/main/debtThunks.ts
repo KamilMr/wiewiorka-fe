@@ -4,6 +4,7 @@ import type {RootState} from '../store';
 import {
   addDebt as addDebtAction,
   addDebtPayment as addDebtPaymentAction,
+  removeDebt,
   removeDebtPayment as removeDebtPaymentAction,
   updateDebtPayment as updateDebtPaymentAction,
   setDebts as setDebtsAction,
@@ -22,6 +23,8 @@ export const fetchDebts = createAsyncThunk<any, void, {state: RootState}>(
       const result = await response.json();
       if (result.err) throw result.err;
 
+      // TODO: Ignore stale list responses that could restore a debt archived
+      // while this request was in flight.
       dispatch(setDebtsAction(result.d));
       return result.d;
     } catch (error) {
@@ -55,6 +58,24 @@ export const addDebtThunk = createAsyncThunk<
   } catch (error) {
     throw error instanceof Error ? error : new Error(String(error));
   }
+});
+
+export const archiveDebtThunk = createAsyncThunk<
+  void,
+  string,
+  {state: RootState}
+>('debt/archive', async (id, {dispatch, getState}) => {
+  const response = await authenticatedFetch(
+    `debt/${id}/archive`,
+    getState().auth.token,
+    {method: 'PATCH'},
+  );
+  const result = await response.json();
+  if (result.err) throw new Error(String(result.err));
+  if (!response.ok || result.d?.id !== id) {
+    throw new Error('Nie udało się zarchiwizować długu');
+  }
+  dispatch(removeDebt(id));
 });
 
 export const addDebtPaymentThunk = createAsyncThunk<
