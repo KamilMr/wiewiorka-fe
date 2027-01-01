@@ -1,5 +1,5 @@
 import {useCallback, useEffect} from 'react';
-import {Image, View} from 'react-native';
+import {AppState, Image, View} from 'react-native';
 import {Stack, type ErrorBoundaryProps} from 'expo-router';
 import {StatusBar} from 'expo-status-bar';
 import {Provider} from 'react-redux';
@@ -28,6 +28,11 @@ import {
   refreshPantry,
 } from '@/utils/socket';
 import {setPantryStatus} from '@/redux/storage/storageSlice';
+import {
+  hasExpenseNotificationsModule,
+  notificationOwner,
+  reconcileExpenseNotificationOwner,
+} from '@/utils/expenseNotifications';
 
 // Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync();
@@ -52,6 +57,32 @@ const LoadingScreen = () => (
 const Sync = () => {
   useSync();
 
+  return null;
+};
+
+const ExpenseNotificationAccountBoundary = () => {
+  useEffect(() => {
+    if (!hasExpenseNotificationsModule) return;
+    let lastOwner: string | null | undefined;
+    const check = (retry = false) => {
+      const owner = notificationOwner(store.getState().auth);
+      if (!retry && owner === lastOwner) return;
+      lastOwner = owner;
+      // Do not log errors from the notification bridge. Review stays locked on failure.
+      void reconcileExpenseNotificationOwner(owner, retry).catch(
+        () => undefined,
+      );
+    };
+    const unsubscribe = store.subscribe(() => check());
+    const foreground = AppState.addEventListener('change', state => {
+      if (state === 'active') check(true);
+    });
+    check();
+    return () => {
+      unsubscribe();
+      foreground.remove();
+    };
+  }, []);
   return null;
 };
 
@@ -127,6 +158,7 @@ const RootLayout = () => {
       <StatusBar style="dark" backgroundColor={warmColors.background} />
       <Provider store={store}>
         <PersistGate loading={<LoadingScreen />} persistor={persistor}>
+          <ExpenseNotificationAccountBoundary />
           <Sync />
           <SocketConnector />
           <PaperProvider theme={paperTheme}>

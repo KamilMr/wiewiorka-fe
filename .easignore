@@ -12,8 +12,14 @@ npm-debug.*
 *.mobileprovision
 *.orig.*
 web-build/
-android/
-ios/
+/android/
+/ios/
+/modules/expense-notifications/.gradle/
+/modules/expense-notifications/.kotlin/
+/modules/expense-notifications/build/
+/modules/expense-notifications/local.properties
+/modules/expense-notifications/platform-android/build/
+/modules/expense-notifications-expo/android/build/
 _dev/
 expo-env.d.ts
 

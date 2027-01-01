@@ -7,6 +7,8 @@ import {
   setSyncError,
   incrementRetryCount,
   setOperationStatus,
+  isProposalOperation,
+  matchesExpenseProposalScope,
 } from '../sync/syncSlice';
 import {SYNC_CONFIG} from '@/constants/theme';
 import {logError, log, setAttribute} from '@/utils/crashlytics';
@@ -27,6 +29,9 @@ import {authenticatedFetch} from './api';
 
 const DIFFERED = 0;
 
+// Unlike a live request, a persisted `processing` entry can be retried after restart.
+const liveProposalRequests = new WeakMap<() => RootState, Set<string>>();
+
 const mainSliceReducers: {[key: string]: (payload: any) => any} = {
   deleteBudget: deleteBudgetAction,
   addBudgets: addBudgetsAction,
@@ -46,12 +51,22 @@ export const fetchIni = createAsyncThunk<any, void, {state: RootState}>(
     const {dispatch, getState} = thunkAPI;
     const state = getState();
     const pendingOps = state.sync.pendingOperations || [];
+    const {token, id, houses} = state.auth;
+    const isSameSession = () => {
+      const auth = getState().auth;
+      return (
+        auth.token === token &&
+        auth.id === id &&
+        auth.houses?.[0] === houses?.[0]
+      );
+    };
 
     // If there are pending operations, process them first
     if (pendingOps.length > 0) {
       // Process all pending operations sequentially
       for (const operation of pendingOps) {
         try {
+          if (!isSameSession()) throw new Error('Session changed during sync');
           await dispatch(
             genericSync({
               path: operation.path.slice(1), // Remove 'main' prefix
@@ -92,11 +107,18 @@ export const fetchIni = createAsyncThunk<any, void, {state: RootState}>(
       }
     }
 
-    const token = getState().auth.token;
+    if (!isSameSession()) throw new Error('Session changed during sync');
+    const receipts = getState().sync.confirmedExpenseProposals;
     let data;
     try {
       let resp = await authenticatedFetch('ini', token);
       data = await resp.json();
+      if (
+        !isSameSession() ||
+        receipts !== getState().sync.confirmedExpenseProposals
+      ) {
+        throw new Error('Expense or session changed during refresh');
+      }
       if (data.err) throw new Error(data.err);
       return data.d;
     } catch (err) {
@@ -121,18 +143,52 @@ export const genericSync = createAsyncThunk<
   {state: RootState}
 >(
   'sync/generic',
-  async ({path, method, data, cb, operationId, frontendId}, thunkAPI) => {
-    const token = thunkAPI.getState().auth.token;
-    const {dispatch} = thunkAPI;
+  async (
+    {path, method, data, cb, operationId, frontendId},
+    {dispatch, getState},
+  ) => {
+    const queued = () =>
+      getState().sync.pendingOperations.find(op => op.id === operationId);
+    const operation = queued();
+    const proposal = operation?.expenseProposal;
+    // Stale callers cannot resurrect a removed keyed create as a keyless POST.
+    if (isProposalOperation(operationId) && !proposal) return;
+
+    let live: Set<string> | undefined;
+    const isCurrentProposal = () =>
+      proposal !== undefined && queued()?.expenseProposal === proposal &&
+      matchesExpenseProposalScope(getState().auth, proposal);
+
+    if (operation && proposal) {
+      if (!isCurrentProposal()) {
+        throw new Error('Expense proposal scope changed');
+      }
+      live = liveProposalRequests.get(getState) ?? new Set<string>();
+      if (live.has(operationId)) {
+        throw new Error('Expense proposal is already syncing');
+      }
+      liveProposalRequests.set(getState, live);
+      live.add(operationId);
+
+      // The persisted operation, not a caller's snapshot, is authoritative.
+      path = operation.path.slice(1);
+      method = operation.method;
+      data = operation.data;
+      cb = operation.cb;
+      frontendId = operation.frontendId;
+    }
 
     try {
       dispatch(setOperationStatus({operationId, status: 'processing'}));
+      if (proposal && !isCurrentProposal()) return;
+      const token = getState().auth.token;
       const endpoint = path.join('/');
 
       const response = await authenticatedFetch(endpoint, token, {
         method,
         headers: {
           'Content-Type': 'application/json',
+          ...(proposal ? {'Idempotency-Key': proposal.id} : {}),
         },
         body: data ? JSON.stringify(data) : undefined,
       });
@@ -163,6 +219,11 @@ export const genericSync = createAsyncThunk<
         );
       }
 
+      if (proposal) {
+        if (!isCurrentProposal()) return;
+        if (result.d?.id == null) throw new Error('Missing created expense ID');
+      }
+
       dispatch(
         addSyncLog({
           level: 'success',
@@ -175,6 +236,7 @@ export const genericSync = createAsyncThunk<
         }),
       );
 
+      if (proposal && !isCurrentProposal()) return;
       if (cb) {
         const [callbackName] = cb.split(':');
         if (callbackName === 'fetchIni')
@@ -194,6 +256,7 @@ export const genericSync = createAsyncThunk<
 
       return result.d;
     } catch (error) {
+      if (proposal && !isCurrentProposal()) return;
       const errorMessage =
         error instanceof Error ? error.message : String(error);
       const errorObj = error instanceof Error ? error : new Error(errorMessage);
@@ -223,7 +286,7 @@ export const genericSync = createAsyncThunk<
       dispatch(setSyncError({operationId, error: errorMessage}));
 
       // Check if operation permanently failed (max retries exceeded)
-      const updatedState = thunkAPI.getState();
+      const updatedState = getState();
       const operation = updatedState.sync.pendingOperations.find(
         op => op.id === operationId,
       );
@@ -238,6 +301,8 @@ export const genericSync = createAsyncThunk<
       }
 
       return {error: true, message: errorMessage};
+    } finally {
+      live?.delete(operationId);
     }
   },
 );

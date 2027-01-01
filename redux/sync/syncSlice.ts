@@ -1,11 +1,52 @@
-import {createSlice, PayloadAction} from '@reduxjs/toolkit';
-import {SyncSlice, SyncOperation, SyncLogEntry} from '@/types';
+import {createAction, createSlice, PayloadAction} from '@reduxjs/toolkit';
+import type {
+  AuthSlice,
+  Expense,
+  ExpensePayload,
+  SyncSlice,
+  SyncOperation,
+  SyncLogEntry,
+} from '@/types';
 import {makeRandomId} from '@/common';
 import {SYNC_CONFIG} from '@/constants/theme';
 import {RootState} from '../store';
 import {logError, log, setAttribute} from '@/utils/crashlytics';
 
 const MAX_SYNC_LOGS = 100;
+
+const PROPOSAL_OPERATION_PREFIX = 'sync_proposal_';
+const PROPOSAL_DRAFT_PREFIX = 'f_proposal_';
+export const proposalOperationId = (id: string) =>
+  `${PROPOSAL_OPERATION_PREFIX}${id.toLowerCase()}`;
+export const proposalDraftId = (id: string) =>
+  `${PROPOSAL_DRAFT_PREFIX}${id.toLowerCase()}`;
+export const isProposalOperation = (id: string) =>
+  id.startsWith(PROPOSAL_OPERATION_PREFIX);
+export const isProposalDraft = (id: string) =>
+  id.startsWith(PROPOSAL_DRAFT_PREFIX);
+
+export const expenseProposalScope = (auth: AuthSlice) => ({
+  ownerId: String(auth.id ?? ''),
+  houseId: auth.houses?.[0] ?? null,
+});
+
+export const matchesExpenseProposalScope = (
+  auth: AuthSlice,
+  scope: NonNullable<SyncOperation['expenseProposal']>,
+) => {
+  const current = expenseProposalScope(auth);
+  return (
+    Boolean(auth.token) &&
+    current.ownerId === scope.ownerId &&
+    current.houseId === scope.houseId
+  );
+};
+
+export const queueConfirmedExpense = createAction<{
+  expense: ExpensePayload;
+  draft: Expense;
+  proposal: NonNullable<SyncOperation['expenseProposal']>;
+}>('sync/queueConfirmedExpense');
 
 const getOperationType = (path: string[]): string => {
   const pathStr = path.join('/').toLowerCase();
@@ -456,7 +497,39 @@ const syncSlice = createSlice({
       });
     },
 
-    dropSync: () => emptyState(),
+    dropSync: state => ({
+      ...emptyState(),
+      confirmedExpenseProposals: state.confirmedExpenseProposals,
+    }),
+  },
+  extraReducers: builder => {
+    builder.addCase(queueConfirmedExpense, (state, {payload}) => {
+      const {expense, draft, proposal} = payload;
+      const operation: SyncOperation = {
+        id: proposalOperationId(proposal.id),
+        path: ['main', 'expenses'],
+        method: 'POST',
+        handler: 'genericSync',
+        data: expense,
+        cb: 'replaceExpense',
+        frontendId: String(draft.id),
+        expenseProposal: proposal,
+        timestamp: Date.now(),
+        retryCount: 0,
+        status: 'pending',
+      };
+      state.pendingOperations.push(operation);
+      (state.confirmedExpenseProposals ??= {})[proposal.id.toLowerCase()] = true;
+      pushSyncLog(state, {
+        level: 'info',
+        message: `Queued ${getOperationSummary(operation)}`,
+        operationId: operation.id,
+        path: operation.path,
+        method: operation.method,
+        status: operation.status,
+        frontendId: operation.frontendId,
+      });
+    });
   },
 });
 

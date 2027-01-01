@@ -1,0 +1,47 @@
+> Task :checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :compileKotlin UP-TO-DATE
+> Task :compileJava NO-SOURCE
+> Task :processResources NO-SOURCE
+> Task :classes UP-TO-DATE
+
+> Task :validateHoldout
+FIELD h003 (BLIK_PAYMENT)
+FIELD h005 (CARD_PAYMENT)
+FN h006 (CARD_PAYMENT)
+FIELD h008 (BLIK_PAYMENT)
+FIELD h012 (BLIK_PAYMENT)
+FN h013 (CARD_PAYMENT)
+FIELD h014 (CARD_PAYMENT)
+FIELD h015 (CARD_PAYMENT)
+FN h016 (CARD_PAYMENT)
+FN h017 (BLIK_PAYMENT)
+FIELD h021 (BLIK_PAYMENT)
+FN h024 (CARD_PAYMENT)
+FIELD h052 (CARD_PAYMENT)
+FIELD h053 (BLIK_PAYMENT)
+FIELD h054 (CARD_PAYMENT)
+FIELD h056 (CARD_PAYMENT)
+FIELD h057 (BLIK_PAYMENT)
+FIELD h060 (CARD_PAYMENT)
+FIELD h061 (CARD_PAYMENT)
+FN h062 (BLIK_PAYMENT)
+FIELD h067 (BLIK_PAYMENT)
+FIELD h068 (CARD_PAYMENT)
+FIELD h072 (BLIK_PAYMENT)
+FIELD h073 (CARD_PAYMENT)
+FIELD h074 (CARD_PAYMENT)
+Overall: TP=44 FP=0 FN=6 TN=50 | precision 100.00% (44/44); recall 88.00% (44/50); F1 93.62% (88/94)
+  TP fields: amount 100.00% (44/44); currency 97.73% (43/44); class 75.00% (33/44); merchant exact 84.09% (37/44); merchant known 77.42% (24/31); unexpected merchants 0
+Language EN: TP=24 FP=0 FN=1 TN=25 | precision 100.00% (24/24); recall 96.00% (24/25); F1 97.96% (48/49)
+  TP fields: amount 100.00% (24/24); currency 95.83% (23/24); class 75.00% (18/24); merchant exact 79.17% (19/24); merchant known 70.59% (12/17); unexpected merchants 0
+Language PL: TP=20 FP=0 FN=5 TN=25 | precision 100.00% (20/20); recall 80.00% (20/25); F1 88.89% (40/45)
+  TP fields: amount 100.00% (20/20); currency 100.00% (20/20); class 75.00% (15/20); merchant exact 90.00% (18/20); merchant known 85.71% (12/14); unexpected merchants 0
+Expected class BLIK_PAYMENT: TP=8 FP=0 FN=2 TN=0 | precision 100.00% (8/8); recall 80.00% (8/10); F1 88.89% (16/18)
+  TP fields: amount 100.00% (8/8); currency 100.00% (8/8); class 0.00% (0/8); merchant exact 100.00% (8/8); merchant known 100.00% (6/6); unexpected merchants 0
+Expected class CARD_PAYMENT: TP=36 FP=0 FN=4 TN=0 | precision 100.00% (36/36); recall 90.00% (36/40); F1 94.74% (72/76)
+  TP fields: amount 100.00% (36/36); currency 97.22% (35/36); class 91.67% (33/36); merchant exact 80.56% (29/36); merchant known 72.00% (18/25); unexpected merchants 0
+Expected class NONE: TP=0 FP=0 FN=0 TN=50 | precision n/a; recall n/a; F1 n/a
+  TP fields: amount n/a; currency n/a; class n/a; merchant exact n/a; merchant known n/a; unexpected merchants 0
+
+BUILD SUCCESSFUL in 734ms
+2 actionable tasks: 1 executed, 1 up-to-date

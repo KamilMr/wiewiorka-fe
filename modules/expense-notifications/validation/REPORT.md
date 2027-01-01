@@ -20,3 +20,9 @@ A detection is positive regardless of field accuracy. TP = expected positive and
 - False positives were a conversational quotation about a mockup and a future charge on a price-range estimate. Misses included unrecognized Polish card/BLIK wording and cases where the parser conservatively refused an alternate debit/FX, fee, discount, partial payment or price. One currency mismatch illustrates the ambiguity of an unqualified dollar token and separate currency metadata.
 
 This is the only first, independently authored synthetic score. Any rerun after diagnosing these cases is a **follow-up on a now-known dataset**, not independent evidence. For release-quality estimates, collect anonymized examples only with consent, include more real formats and transaction types, and freeze a new blind set before use.
+
+## Follow-up after inspecting failures (not independent)
+
+General parser changes reject quoted examples, price ranges, and passive future charges; recognize more explicit card/BLIK contexts; and accept the original purchase amount when a conversion, estimate, or included fee is clearly secondary. The original 346 tests still pass and both manifests are unchanged.
+
+On the same now-known 100 rows: **44 TP, 0 FP, 6 FN, 50 TN; 100% precision, 88% recall, 93.62% F1**. On the 44 detections, amount **44/44**, currency **43/44**, merchant **37/44** (24/31 of known merchants) matched. See [rerun output](FOLLOW-UP.txt) for stratification. The recall target remains unmet even in this rerun. The improvement does not substitute for a fresh blind evaluation.

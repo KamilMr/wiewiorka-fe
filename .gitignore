@@ -10,7 +10,7 @@ npm-debug.*
 *.mobileprovision
 *.orig.*
 web-build/
-android/
+/android/
 _dev
 
 # Firebase credentials (sensitive)
@@ -26,5 +26,4 @@ firebase-service-account*.json
 
 expo-env.d.ts
 # @end expo-cli
-android
-ios
+/ios/

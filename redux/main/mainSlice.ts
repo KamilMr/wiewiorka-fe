@@ -6,6 +6,7 @@ import {format} from 'date-fns';
 import aggregateDataByDay from '../../utils/aggregateData';
 import {MainSlice, Income, Expense, Debt, DebtPayment} from '@/types';
 import {StoredExchangeRate, StoredBidAskExchangeRate} from '../../types/nbpTypes';
+import {isProposalDraft, queueConfirmedExpense} from '../sync/syncSlice';
 
 const emptyState = (): MainSlice => ({
   status: 'idle',
@@ -147,6 +148,13 @@ const mainSlice = createSlice({
         exp => exp.id.toString() === frontendId.toString(),
       );
       if (expenseIndex !== -1) {
+        if (
+          isProposalDraft(String(frontendId)) &&
+          state.expenses.some(expense => String(expense.id) === String(resp.id))
+        ) {
+          state.expenses.splice(expenseIndex, 1);
+          return;
+        }
         state.expenses[expenseIndex] = {
           ...state.expenses[expenseIndex],
           ...resp,
@@ -399,6 +407,9 @@ const mainSlice = createSlice({
   },
   extraReducers: builder => {
     builder
+      .addCase(queueConfirmedExpense, (state, {payload: {draft}}) => {
+        state.expenses.push({...draft, date: format(draft.date, 'yyyy-MM-dd')});
+      })
       .addCase('ini/fetchIni/fulfilled', (state, action) => {
         let {expenses, income, categories} = action.payload;
         expenses = expenses.map((ex: Expense) => ({

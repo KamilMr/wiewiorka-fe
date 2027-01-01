@@ -77,6 +77,12 @@ export interface Expense {
 export type ExpensePayload = Pick<Expense, 'date' | 'price'> &
   Partial<Pick<Expense, 'id' | 'description' | 'categoryId' | 'tags'>>;
 
+export type NewExpensePayload = ExpensePayload & {
+  frontendId?: string | number;
+  /** Present only when the user explicitly confirms a proposal. */
+  proposalId?: string;
+};
+
 export type IncomePayload = Pick<Income, 'date' | 'price' | 'source' | 'vat'> &
   Partial<Pick<Income, 'id' | 'description'>>;
 
@@ -138,6 +144,11 @@ export interface ShopListItem {
   boughtAt: string | null;
 }
 
+export interface ExpenseProposalScope {
+  ownerId: string;
+  houseId: string | null;
+}
+
 export interface SyncOperation {
   id: string;
   path: string[];
@@ -151,6 +162,7 @@ export interface SyncOperation {
   status: 'pending' | 'processing' | 'retrying' | 'failed';
   lastAttempt?: number;
   nextRetryAt?: number;
+  expenseProposal?: ExpenseProposalScope & {id: string};
 }
 
 export interface SyncLogEntry {
@@ -173,4 +185,6 @@ export interface SyncSlice {
   syncErrors: {[operationId: string]: string};
   syncLogs: SyncLogEntry[];
   shouldReload: boolean;
+  /** Local receipts survive queue removal; no expense or account data is retained here. */
+  confirmedExpenseProposals?: Record<string, true>;
 }

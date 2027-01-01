@@ -8,7 +8,7 @@ import {
   useNavigation,
 } from 'expo-router';
 import {View, StyleSheet, Alert} from 'react-native';
-import {IconButton} from 'react-native-paper';
+import {IconButton, Text} from 'react-native-paper';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-controller';
 
 import {ButtonWithStatus, DatePicker, TextInput} from '@/components';
@@ -38,6 +38,15 @@ import {
   selectLatestBidAskExchangeRate,
 } from '@/redux/main/selectors';
 import {RateType} from '@/types/nbpTypes';
+import {persistor} from '@/redux/store';
+import {
+  canReviewAsPln,
+  hasPersistedExpenseProposal,
+  isBarePlnAmount,
+  isCurrentExpenseNotificationScope,
+  useExpenseNotificationScope,
+  withExpenseNotifications,
+} from '@/utils/expenseNotifications';
 import {
   createExpensePayload,
   createIncomePayload,
@@ -50,11 +59,13 @@ import {
 
 export default function AddNew() {
   const expenseCategories = useAppSelector(selectCategoriesByUsage);
+  const activeHouse = useAppSelector(state => state.auth.houses?.[0]);
   const incomeCategories = useAppSelector(selectSources) || [];
   const eurRate = useAppSelector(selectLatestExchangeRate('EUR'));
   const eurBidAskRate = useAppSelector(selectLatestBidAskExchangeRate('EUR'));
   const {
     id = '',
+    proposalId,
     type: incomingType = '',
     returnTo = '',
     returnDates = '',
@@ -64,6 +75,7 @@ export default function AddNew() {
     returnDateEnd = '',
   } = useLocalSearchParams<{
     id?: string;
+    proposalId?: string;
     type?: string;
     returnTo?: string;
     returnDates?: string;
@@ -74,6 +86,23 @@ export default function AddNew() {
   }>();
   const dispatch = useAppDispatch();
   const navigation = useNavigation();
+  const isProposal = proposalId !== undefined;
+  const proposalScope = useExpenseNotificationScope();
+  const [loadedProposal, setLoadedProposal] = useState<{
+    id: string;
+    scope: NonNullable<typeof proposalScope>;
+    dateEstimated: boolean;
+    merchant: string | null;
+  }>();
+  const [proposalError, setProposalError] = useState('');
+  const [savingProposal, setSavingProposal] = useState(false);
+  const [queuedProposal, setQueuedProposal] = useState(false);
+  const proposalSaveInFlight = useRef(false);
+  const proposalFocus = useRef<object | null>(null);
+  const proposalReady =
+    loadedProposal !== undefined &&
+    loadedProposal.id === proposalId &&
+    loadedProposal.scope === proposalScope;
 
   const [type, setType] = useState<string>('expense');
   const [newCustomIncome, setNewCustomIncome] = useState<string | null>(null);
@@ -171,6 +200,7 @@ export default function AddNew() {
   useFocusEffect(
     useCallback(() => {
       // set focus
+      if (isProposal) return;
       if (focusRef.current) {
         setTimeout(() => {
           if (!focusRef.current) return;
@@ -188,22 +218,79 @@ export default function AddNew() {
           focusRef.current.blur();
         }
       };
-    }, []),
+    }, [isProposal]),
   );
 
   useEffect(() => {
     if (
+      !isProposal &&
       incomingType &&
       typeof incomingType === 'string' &&
       incomingType !== 'undefined'
     ) {
       setType(incomingType);
     }
-  }, [incomingType]);
+  }, [incomingType, isProposal]);
 
   useFocusEffect(
     useCallback(() => {
-      if (!record) return;
+      if (!isProposal) return;
+      setLoadedProposal(undefined);
+      setProposalError('');
+      setQueuedProposal(false);
+      if (!proposalScope || typeof proposalId !== 'string' || !proposalId)
+        return;
+      const focus = {};
+      proposalFocus.current = focus;
+      void withExpenseNotifications(proposalScope, async module =>
+        (await module.getPendingSuggestions()).find(
+          item => item.id === proposalId,
+        ),
+      )
+        .then(item => {
+          if (proposalFocus.current !== focus) return;
+          if (!item || !canReviewAsPln(item)) {
+            setProposalError(
+              'Ta propozycja nie jest już dostępna lub nie ma poprawnej kwoty w PLN.',
+            );
+            return;
+          }
+          const date = new Date(item.transactionDate ?? item.detectedAt);
+          if (!Number.isFinite(date.getTime())) {
+            setProposalError('Nie można odczytać daty propozycji.');
+            return;
+          }
+          setType('expense');
+          setIsSplit(false);
+          setHasVacationTag(false);
+          setForm({
+            description: '',
+            date,
+            price: [item.amount, item.amount],
+            category: '',
+          });
+          setLoadedProposal({
+            id: item.id,
+            scope: proposalScope,
+            dateEstimated: item.transactionDate == null,
+            merchant: item.merchant,
+          });
+        })
+        .catch(() => {
+          if (proposalFocus.current === focus)
+            setProposalError(
+              'Nie udało się odczytać propozycji. Wróć do listy i spróbuj ponownie.',
+            );
+        });
+      return () => {
+        proposalFocus.current = null;
+      };
+    }, [isProposal, proposalId, proposalScope]),
+  );
+
+  useFocusEffect(
+    useCallback(() => {
+      if (isProposal || !record) return;
       const priceString = record?.price.toString() || '';
       const tR = {
         description: record?.description || '',
@@ -235,7 +322,7 @@ export default function AddNew() {
         setHasVacationTag(hasVacation);
         dirtyTag.current = hasVacation;
       }
-    }, [id]),
+    }, [id, isProposal]),
   );
 
   useFocusEffect(
@@ -244,6 +331,7 @@ export default function AddNew() {
       const unsubscribe = navigation.addListener('blur', () => {
         (navigation as any).setParams({
           id: undefined,
+          proposalId: undefined,
           type: undefined,
           returnTo: undefined,
           returnDates: undefined,
@@ -352,7 +440,8 @@ export default function AddNew() {
 
   const handleNavigateBack = () => {
     cleanState();
-    navigateToReturnScreen();
+    if (isProposal) router.navigate('/(tabs)/settings');
+    else navigateToReturnScreen();
   };
 
   const handleNavigateBackRef = useRef(handleNavigateBack);
@@ -377,7 +466,77 @@ export default function AddNew() {
     }, [navigation]),
   );
 
+  const handleProposalSave = async () => {
+    if (
+      !proposalReady ||
+      !proposalScope ||
+      typeof proposalId !== 'string' ||
+      proposalSaveInFlight.current ||
+      type !== 'expense' ||
+      isSplit ||
+      !isBarePlnAmount(form.price[0]) ||
+      !Number.isFinite(form.date.getTime())
+    )
+      return;
+    const focus = proposalFocus.current;
+    if (!focus) return;
+    proposalSaveInFlight.current = true;
+    setSavingProposal(true);
+    setProposalError('');
+    let enqueued = queuedProposal;
+    try {
+      await withExpenseNotifications(proposalScope, async module => {
+        const item = (await module.getPendingSuggestions()).find(
+          candidate => candidate.id === proposalId,
+        );
+        if (
+          !item ||
+          !canReviewAsPln(item) ||
+          !isCurrentExpenseNotificationScope(proposalScope)
+        ) {
+          throw new Error('Pending PLN suggestion unavailable');
+        }
+        const expense = {
+          ...createExpensePayload({
+            categories: expenseCategories,
+            form,
+            hasVacationTag,
+            id: '',
+          }),
+          proposalId,
+        };
+        await dispatch(addNewExpense(expense)).unwrap();
+        enqueued = true;
+        await persistor.flush();
+        if (!(await hasPersistedExpenseProposal(proposalId))) {
+          throw new Error('Expense proposal receipt was not persisted');
+        }
+        if (!isCurrentExpenseNotificationScope(proposalScope)) return;
+        if ((await module.acknowledgeSuggestion(proposalId)) === false) {
+          throw new Error('Suggestion acknowledgement failed');
+        }
+      });
+      if (proposalFocus.current === focus) router.navigate('/(tabs)/settings');
+    } catch {
+      if (
+        isCurrentExpenseNotificationScope(proposalScope) &&
+        proposalFocus.current === focus
+      ) {
+        setQueuedProposal(enqueued);
+        setProposalError(
+          enqueued
+            ? 'Wydatek mógł już zostać dodany. Ponów dokończenie zapisu tej samej propozycji.'
+            : 'Nie udało się zapisać propozycji. Sprawdź listę i spróbuj ponownie.',
+        );
+      }
+    } finally {
+      proposalSaveInFlight.current = false;
+      setSavingProposal(false);
+    }
+  };
+
   const handleSave = async () => {
+    if (isProposal) return handleProposalSave();
     if (type === 'expense' && isSplit) {
       // Handle split expenses - save multiple expenses
       const savePromises = createSplitExpensePayloads({
@@ -439,6 +598,23 @@ export default function AddNew() {
     ]);
   };
 
+  if (isProposal && !proposalReady) {
+    return (
+      <View style={[styles.container, styles.content]}>
+        <Text accessibilityLiveRegion="polite">
+          {proposalError ||
+            (proposalScope
+              ? 'Wczytywanie propozycji…'
+              : 'Propozycje są niedostępne dla tej sesji.')}
+        </Text>
+        <ButtonWithStatus onPress={handleNavigateBack}>
+          Wróć do ustawień
+        </ButtonWithStatus>
+      </View>
+    );
+  }
+
+  const lockProposalForm = isProposal && (savingProposal || queuedProposal);
   return (
     <View style={styles.container}>
       <KeyboardAwareScrollView
@@ -447,11 +623,32 @@ export default function AddNew() {
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
-        <View>
+        <View
+          pointerEvents={lockProposalForm ? 'none' : 'auto'}
+          importantForAccessibility={
+            lockProposalForm ? 'no-hide-descendants' : 'auto'
+          }
+        >
+          {isProposal && (
+            <Text variant="titleMedium">
+              Sprawdź i popraw propozycję. Dopiero zapis doda jeden wydatek w
+              PLN.
+              {loadedProposal?.dateEstimated
+                ? ' Nieznana data transakcji — wpisano datę wykrycia.'
+                : ''}
+            </Text>
+          )}
+          {isProposal && loadedProposal?.merchant ? (
+            <Text>
+              Sprzedawca z powiadomienia (tylko do wglądu):{' '}
+              {loadedProposal.merchant}
+            </Text>
+          ) : null}
           {!isSplit && (
             <TextInput
               style={{...styles.input, marginVertical: sizes.sm}}
-              label={'Opis'}
+              label={isProposal ? 'Opis (opcjonalny)' : 'Opis'}
+              editable={!lockProposalForm}
               multiline
               onChangeText={text => setForm({...form, description: text})}
               value={form.description}
@@ -469,36 +666,52 @@ export default function AddNew() {
 
           <TransactionTypeControls
             type={type}
-            isPasRecord={isPasRecord}
+            isPasRecord={isPasRecord || isProposal}
             isSplit={isSplit}
-            isSplitDisabled={(!form.price[0] && !isSplit) || type !== 'expense'}
+            isSplitDisabled={
+              isProposal || (!form.price[0] && !isSplit) || type !== 'expense'
+            }
             hasVacationTag={hasVacationTag}
             onSelectType={handleSelectType}
             onSplitToggle={handleSplitToggle}
             onVacationTagToggle={() => setHasVacationTag(!hasVacationTag)}
           />
 
-          {(type === 'expense' || type === 'income') && (
-            <View style={styles.priceInputRow}>
-              <View style={styles.currencyInputContainer}>
-                <CurrencyPriceInput
-                  value={form.price[1]}
-                  currencies={currencies}
-                  disabled={isSplit}
-                  exchangeRates={exchangeRates}
-                  initialCurrency={currencies[0]}
-                  rateType={rateType}
-                  showRateTypeSelector={true}
-                  onAmountChange={(value, converted) =>
-                    setForm({...form, price: [converted, value]})
-                  }
-                  onExchangeRateChange={newRates => {
-                    setManualExchangeRates(newRates);
-                  }}
-                  onRateTypeChange={setRateType}
-                />
+          {isProposal ? (
+            <TextInput
+              label="Kwota w PLN"
+              editable={!lockProposalForm}
+              keyboardType="decimal-pad"
+              maxLength={12}
+              value={form.price[0]}
+              onChangeText={value => {
+                const decimal = value.replace(',', '.');
+                setForm({...form, price: [decimal, decimal]});
+              }}
+            />
+          ) : (
+            (type === 'expense' || type === 'income') && (
+              <View style={styles.priceInputRow}>
+                <View style={styles.currencyInputContainer}>
+                  <CurrencyPriceInput
+                    value={form.price[1]}
+                    currencies={currencies}
+                    disabled={isSplit}
+                    exchangeRates={exchangeRates}
+                    initialCurrency={currencies[0]}
+                    rateType={rateType}
+                    showRateTypeSelector={true}
+                    onAmountChange={(value, converted) =>
+                      setForm({...form, price: [converted, value]})
+                    }
+                    onExchangeRateChange={newRates => {
+                      setManualExchangeRates(newRates);
+                    }}
+                    onRateTypeChange={setRateType}
+                  />
+                </View>
               </View>
-            </View>
+            )
           )}
 
           <TransactionCategoryField
@@ -525,7 +738,23 @@ export default function AddNew() {
           )}
         </View>
         <View style={styles.actionControls}>
-          {id ? (
+          {isProposal && (
+            <>
+              <Text variant="titleMedium">
+                {activeHouse
+                  ? `Miejsce zapisu: aktywne gospodarstwo (ID: ${activeHouse})`
+                  : 'Miejsce zapisu: wydatki osobiste (brak aktywnego gospodarstwa)'}
+              </Text>
+              <Text>
+                Wiewiórka nie przypisuje powiadomienia do konta bankowego. Przed
+                zapisem sprawdź, czy wydatek należy do tego miejsca.
+              </Text>
+            </>
+          )}
+          {isProposal && proposalError ? (
+            <Text accessibilityLiveRegion="polite">{proposalError}</Text>
+          ) : null}
+          {id && !isProposal ? (
             <ButtonWithStatus
               textColor={warmColors.destructive}
               onPress={handleDelete}
@@ -537,10 +766,20 @@ export default function AddNew() {
             ref={buttonRef}
             showLoading
             mode="contained"
-            disabled={!validateForm() || isDataTheSame()}
+            disabled={
+              isProposal
+                ? savingProposal || !isBarePlnAmount(form.price[0])
+                : !validateForm() || isDataTheSame()
+            }
             onPress={handleSave}
           >
-            {isPasRecord ? 'Zapisz zmiany' : 'Zapisz'}
+            {isProposal
+              ? queuedProposal
+                ? 'Dokończ zapis'
+                : 'Zapisz wydatek w PLN'
+              : isPasRecord
+                ? 'Zapisz zmiany'
+                : 'Zapisz'}
           </ButtonWithStatus>
         </View>
       </KeyboardAwareScrollView>

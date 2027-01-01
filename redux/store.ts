@@ -9,7 +9,12 @@ import mainReducer, {
   startLoading,
   stopLoading,
 } from './main/mainSlice';
-import syncReducer, {syncEmptyState, dropSync} from './sync/syncSlice';
+import syncReducer, {
+  syncEmptyState,
+  dropSync,
+  matchesExpenseProposalScope,
+  queueConfirmedExpense,
+} from './sync/syncSlice';
 import storageReducer, {resetStorage} from './storage/storageSlice';
 import chatReducer from './chat/chatSlice';
 
@@ -22,11 +27,52 @@ const combinedReducer = combineReducers({
 });
 
 const rootReducer: typeof combinedReducer = (state, action) => {
-  const next = combinedReducer(state, action);
-  if (state?.auth && state.auth.token !== next.auth.token) {
-    return {...next, chat: []};
+  if (queueConfirmedExpense.match(action)) {
+    const {proposal} = action.payload;
+    if (
+      !state?.auth ||
+      state.sync?.confirmedExpenseProposals?.[proposal.id.toLowerCase()] ||
+      !matchesExpenseProposalScope(state.auth, proposal)
+    ) {
+      return combinedReducer(state, {type: 'sync/ignoredConfirmation'});
+    }
   }
-  return next;
+
+  const next = combinedReducer(state, action);
+  const result =
+    state?.auth && state.auth.token !== next.auth.token
+      ? {...next, chat: []}
+      : next;
+
+  // An old confirmation cannot be sent or reconciled in a new account/house.
+  // Retain its receipt so an ambiguous send cannot be re-confirmed there.
+  const stale = (result.sync.pendingOperations || []).filter(
+    op =>
+      op.expenseProposal &&
+      !matchesExpenseProposalScope(result.auth, op.expenseProposal),
+  );
+  if (!stale.length) return result;
+
+  const ids = new Set(stale.map(op => op.id));
+  const drafts = new Set(stale.map(op => op.frontendId));
+  const syncErrors = {...result.sync.syncErrors};
+  for (const id of ids) delete syncErrors[id];
+  return {
+    ...result,
+    sync: {
+      ...result.sync,
+      pendingOperations: result.sync.pendingOperations.filter(
+        op => !ids.has(op.id),
+      ),
+      syncErrors,
+    },
+    main: {
+      ...result.main,
+      expenses: result.main.expenses.filter(
+        expense => !drafts.has(String(expense.id)),
+      ),
+    },
+  };
 };
 
 const authMiddleware =

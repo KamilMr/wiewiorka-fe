@@ -1,0 +1,3 @@
+<resources>
+    <bool name="expense_notifications_listener_supported">true</bool>
+</resources>

@@ -1,0 +1,30 @@
+name: Expense notification library
+
+on:
+  pull_request:
+    paths:
+      - 'modules/expense-notifications/**'
+      - '.github/workflows/expense-notifications.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  frozen-jvm:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: modules/expense-notifications
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: bash verify-frozen.sh check
+      - run: sha256sum -c validation/HOLDOUT.sha256
+      - run: sha256sum -c modules/expense-notifications/HOST-TEST.sha256
+        working-directory: .
+      - run: ./gradlew test --no-daemon
+      - run: bash verify-frozen.sh check
+        if: always()

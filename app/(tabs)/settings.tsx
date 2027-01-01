@@ -1,3 +1,4 @@
+import {useRef} from 'react';
 import {ActivityIndicator} from 'react-native-paper';
 import {
   StyleSheet,
@@ -8,6 +9,7 @@ import {
 } from 'react-native';
 
 import AppVersion from '@/components/AppVersion';
+import ExpenseNotificationSettings from '@/components/ExpenseNotificationSettings';
 import {TabBarIcon} from '@/components/navigation/TabBarIcon';
 import WarmCard from '@/components/warm/WarmCard';
 import {warmColors, warmRadius} from '@/constants/warmTheme';
@@ -22,6 +24,7 @@ import {
 } from '@/redux/sync/syncSlice';
 import {router, type Href} from 'expo-router';
 import {useNetInfo} from '@react-native-community/netinfo';
+import {reconcileExpenseNotificationOwner} from '@/utils/expenseNotifications';
 
 const navigationTiles = [
   {label: 'Budżet', icon: 'wallet', path: '/budget'},
@@ -38,8 +41,18 @@ const Settings = () => {
   const netInfo = useNetInfo();
   const devMode = useDev();
 
-  const handleLogout = () => {
-    dispatch(logout());
+  const signingOut = useRef(false);
+  const handleLogout = async () => {
+    if (signingOut.current) return;
+    signingOut.current = true;
+    try {
+      await reconcileExpenseNotificationOwner(null);
+    } catch {
+      // Do not block sign-out; the account boundary keeps review locked.
+    } finally {
+      dispatch(logout());
+      signingOut.current = false;
+    }
   };
 
   const handleFetch = async () => {
@@ -86,6 +99,8 @@ const Settings = () => {
           </WarmCard>
         </TouchableOpacity>
       )}
+
+      <ExpenseNotificationSettings />
 
       <View style={styles.tabsContainer}>
         {navigationTiles.map(({label, icon, path}) => (

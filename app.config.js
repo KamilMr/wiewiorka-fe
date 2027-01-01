@@ -57,6 +57,7 @@ module.exports = {
       favicon: './assets/images/favicon.png',
     },
     plugins: [
+      './config/withExpenseNotifications.cjs',
       'expo-router',
       'expo-font',
       'expo-secure-store',

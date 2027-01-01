@@ -1,0 +1,10 @@
+// Standalone AAR builds need dependency repositories on the Android subproject.
+// Expo's host build supplies these through its root build.gradle instead.
+gradle.beforeProject { project ->
+    if (project.path == ':expense-notifications-android') {
+        project.repositories {
+            google()
+            mavenCentral()
+        }
+    }
+}
